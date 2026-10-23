@@ -1,0 +1,304 @@
+[
+    {
+        "image": "26461968N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 82.36
+    },
+    {
+        "image": "26501768N.png",
+        "correct_answer": "A",
+        "model_answer": "B",
+        "time_seconds": 70.44
+    },
+    {
+        "image": "26501972N.png",
+        "correct_answer": "D",
+        "model_answer": "D",
+        "time_seconds": 112.81
+    },
+    {
+        "image": "26601982N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 77.02
+    },
+    {
+        "image": "26602000N.png",
+        "correct_answer": "B",
+        "model_answer": "D",
+        "time_seconds": 79.13
+    },
+    {
+        "image": "26682008N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 86.11
+    },
+    {
+        "image": "26781832N.png",
+        "correct_answer": "C",
+        "model_answer": "A",
+        "time_seconds": 80.77
+    },
+    {
+        "image": "26781986N.png",
+        "correct_answer": "B",
+        "model_answer": "A",
+        "time_seconds": 105.28
+    },
+    {
+        "image": "26801994N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 96.49
+    },
+    {
+        "image": "26821856N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 110.76
+    },
+    {
+        "image": "26822014N.png",
+        "correct_answer": "A",
+        "model_answer": "A",
+        "time_seconds": 126.03
+    },
+    {
+        "image": "26861828N.png",
+        "correct_answer": "A",
+        "model_answer": "D",
+        "time_seconds": 70.32
+    },
+    {
+        "image": "26861844N.png",
+        "correct_answer": "B",
+        "model_answer": "C",
+        "time_seconds": 102.22
+    },
+    {
+        "image": "26881848N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 69.75
+    },
+    {
+        "image": "26902018N.png",
+        "correct_answer": "D",
+        "model_answer": "A",
+        "time_seconds": 92.86
+    },
+    {
+        "image": "26921850N.png",
+        "correct_answer": "D",
+        "model_answer": "D",
+        "time_seconds": 71.95
+    },
+    {
+        "image": "26921894N.png",
+        "correct_answer": "C",
+        "model_answer": "D",
+        "time_seconds": 80.12
+    },
+    {
+        "image": "26942034N.png",
+        "correct_answer": "D",
+        "model_answer": "D",
+        "time_seconds": 70.05
+    },
+    {
+        "image": "26961810N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 36.79
+    },
+    {
+        "image": "27001934N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 162.82
+    },
+    {
+        "image": "27021928N.png",
+        "correct_answer": "C",
+        "model_answer": "C",
+        "time_seconds": 54.2
+    },
+    {
+        "image": "27061974N.png",
+        "correct_answer": "B",
+        "model_answer": "D",
+        "time_seconds": 120.96
+    },
+    {
+        "image": "27062006N.png",
+        "correct_answer": "D",
+        "model_answer": "D",
+        "time_seconds": 71.89
+    },
+    {
+        "image": "27121748N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 62.31
+    },
+    {
+        "image": "27121826N.png",
+        "correct_answer": "A",
+        "model_answer": "B",
+        "time_seconds": 102.0
+    },
+    {
+        "image": "27201962N.png",
+        "correct_answer": "A",
+        "model_answer": "D",
+        "time_seconds": 94.68
+    },
+    {
+        "image": "27221782N.png",
+        "correct_answer": "A",
+        "model_answer": "C",
+        "time_seconds": 152.03
+    },
+    {
+        "image": "27221910N.png",
+        "correct_answer": "D",
+        "model_answer": "D",
+        "time_seconds": 87.39
+    },
+    {
+        "image": "27222072N.png",
+        "correct_answer": "C",
+        "model_answer": "C",
+        "time_seconds": 92.94
+    },
+    {
+        "image": "27281746N.png",
+        "correct_answer": "C",
+        "model_answer": "C",
+        "time_seconds": 84.55
+    },
+    {
+        "image": "27301758N.png",
+        "correct_answer": "A",
+        "model_answer": "C",
+        "time_seconds": 74.24
+    },
+    {
+        "image": "27301966N.png",
+        "correct_answer": "C",
+        "model_answer": "D",
+        "time_seconds": 124.6
+    },
+    {
+        "image": "27341940N.png",
+        "correct_answer": "D",
+        "model_answer": "B",
+        "time_seconds": 82.39
+    },
+    {
+        "image": "27361738N.png",
+        "correct_answer": "A",
+        "model_answer": "A",
+        "time_seconds": 71.49
+    },
+    {
+        "image": "27402112N.png",
+        "correct_answer": "D",
+        "model_answer": "D",
+        "time_seconds": 90.32
+    },
+    {
+        "image": "27442116N.png",
+        "correct_answer": "D",
+        "model_answer": "A",
+        "time_seconds": 107.19
+    },
+    {
+        "image": "27461842N.png",
+        "correct_answer": "D",
+        "model_answer": "B",
+        "time_seconds": 149.69
+    },
+    {
+        "image": "27501780N.png",
+        "correct_answer": "C",
+        "model_answer": "A",
+        "time_seconds": 64.63
+    },
+    {
+        "image": "27522094N.png",
+        "correct_answer": "A",
+        "model_answer": "D",
+        "time_seconds": 65.69
+    },
+    {
+        "image": "27522096N.png",
+        "correct_answer": "A",
+        "model_answer": "A",
+        "time_seconds": 67.59
+    },
+    {
+        "image": "27541798N.png",
+        "correct_answer": "B",
+        "model_answer": "B",
+        "time_seconds": 75.87
+    },
+    {
+        "image": "27541842N.png",
+        "correct_answer": "A",
+        "model_answer": "A",
+        "time_seconds": 103.43
+    },
+    {
+        "image": "27561920N.png",
+        "correct_answer": "A",
+        "model_answer": "A",
+        "time_seconds": 89.9
+    },
+    {
+        "image": "27601744N.png",
+        "correct_answer": "D",
+        "model_answer": "D",
+        "time_seconds": 86.39
+    },
+    {
+        "image": "27601836N.png",
+        "correct_answer": "D",
+        "model_answer": "B",
+        "time_seconds": 89.14
+    },
+    {
+        "image": "27641798N.png",
+        "correct_answer": "C",
+        "model_answer": "C",
+        "time_seconds": 90.23
+    },
+    {
+        "image": "27662212N.png",
+        "correct_answer": "D",
+        "model_answer": "A",
+        "time_seconds": 98.53
+    },
+    {
+        "image": "27681750N.png",
+        "correct_answer": "D",
+        "model_answer": "B",
+        "time_seconds": 95.79
+    },
+    {
+        "image": "27681896N.png",
+        "correct_answer": "C",
+        "model_answer": "B",
+        "time_seconds": 138.0
+    },
+    {
+        "image": "27682104N.png",
+        "correct_answer": "D",
+        "model_answer": "B",
+        "time_seconds": 82.11
+    }
+]
+
+//"Accuracy at the moment: 26/50 : (52.00%) ---"

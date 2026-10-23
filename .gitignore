@@ -1,0 +1,57 @@
+# ---- Secrets / environment ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# ---- Python ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ---- Database dumps ----
+agriculture_db.sql
+*.sql
+*.dump
+*.sqlite*
+*.db
+
+# ---- Models / weights (large) ----
+core/models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# ---- Images ----
+*.jpg
+*.jpeg
+*.png
+
+# ---- Benchmark caches / scratch ----
+benchmark/*cache*.json
+benchmark/*_old.json
+benchmark/path4
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+data/
+*.sql.gz
