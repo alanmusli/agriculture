@@ -2,6 +2,65 @@
 
 A retrieval-augmented generation (RAG) assistant for agricultural questions in Macedonian. It answers text and image queries using a pgvector knowledge base built from agricultural publications, with Ollama-served LLM, VLM and embedding models.
 
+## How it works
+
+1. **Query processing.** If an image is uploaded, the vision model describes it first. Weighted Macedonian keywords are then extracted from the question and the image description.
+2. **Retrieval.** Four search paths are fused and re-ranked (diagram below).
+3. **Answer generation.** The LLM answers in Macedonian using the retrieved documents, plus the current date and live weather and soil data from [Open-Meteo](https://open-meteo.com) for the selected location.
+
+### Retrieval pipeline
+
+```mermaid
+flowchart TD
+    Q[/Processed query/]
+
+    subgraph P1["Phase 1: Query enrichment"]
+        HG([HyDE generator<br/>shennong_agri])
+        KE([Keyword extraction<br/>LLM client])
+        HA[(Hypothetical answer)]
+        KW[(Weighted MK keywords)]
+        HG --> HA
+        KE --> KW
+    end
+
+    subgraph P2["Phase 2: Four-path search"]
+        S1([Path 1: Query vector search<br/>bge-m3, weight 1.0])
+        S2([Path 2: HyDE vector search<br/>bge-m3, weight 0.5])
+        S3([Path 3: Keyword vector search<br/>bge-m3, weight 0.8])
+        S4([Path 4: JSONB keyword metadata score<br/>weight 0.6])
+    end
+
+    subgraph P3["Phase 3: Fusion"]
+        RRF([Deduplication + weighted RRF])
+        C[(Top 2K candidates)]
+        RRF --> C
+    end
+
+    subgraph P4["Phase 3.5: Re-ranking"]
+        BM([BM25Okapi re-scoring])
+        F[(Final top K documents)]
+        BM --> F
+    end
+
+    Q --> S1
+    Q --> HG
+    Q --> KE
+    HA --> S2
+    KW --> S3
+    KW --> S4
+    S1 -. candidates .-> S4
+    S2 -. candidates .-> S4
+    S3 -. candidates .-> S4
+    S1 --> RRF
+    S2 --> RRF
+    S3 --> RRF
+    S4 --> RRF
+    C --> BM
+    Q -. original query .-> BM
+```
+
+By default K = 5, and each vector search returns 3K results. Path 4 does not query the database again: it scores the documents found by paths 1-3 against the keywords stored in their metadata.
+
 ## Project structure
 
 ```
@@ -40,18 +99,19 @@ Requirements: Python 3.11, Docker, and an [Ollama](https://ollama.com) server.
    ```
    The LLM (`shennong_agri`) is a custom Ollama model based on [Sinong1.0-8B](https://modelscope.cn/models/NAULLM/Sinong1.0-8B); `core/download_model.py` downloads the weights.
 
-5. **Load the knowledge base**, either restore the prebuilt dump:
+5. **Load the knowledge base** by restoring the prebuilt dump into a fresh database:
    ```bash
-   gunzip -c agriculture_db.sql.gz | docker exec -i database psql -U "$POSTGRES_USER" -d agriculture_db
+   gunzip -c agriculture_db.sql.gz | docker exec -i database psql -U agronom -d agriculture_db
    ```
-   or ingest the PDFs in `data/` yourself:
+   Or ingest your own PDFs: put them in a `data/` folder in the project root, then run
    ```bash
    cd core && python ingestion.py
    ```
+   The source PDFs are not included in this repository.
 
-6. **Run the API**
+6. **Run the API** from the project root
    ```bash
-   uvicorn main:app --reload
+   PYTHONPATH=core/retrieval_augmented_generation uvicorn main:app --reload
    ```
 
 ## Usage
