@@ -1,0 +1,2696 @@
+{
+  "timestamp": "2026-12-22 14:00:15",
+  "total_scenarios": 35,
+  "top_k": 4,
+  "settings": {
+    "dataset": "default",
+    "top_k": 4,
+    "keyword_task": "farmer_question",
+    "judge_model": "shennong_agri",
+    "answer_generator": "ContextBuilder (no live data)",
+    "collection": "agriculture_knowledge",
+    "llm_thinking": false
+  },
+  "configurations": {
+    "dense_only": {
+      "name": "Semantic Search Only (Dense)",
+      "scenarios": [
+        {
+          "id": 1,
+          "task_type": "Strategic Planning",
+          "expected_source": "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+          "first_hit_rank": 3,
+          "retrieved_sources": [
+            "odgleduvanje_proleten_dobitocen_grasok.pdf",
+            "309265082Podgotovka_na_gradinarska_pocva_za_proizvodstvo_na_rasad_kaj_piperka_i_krastavica.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+            "Odgleduvanje-na-jagoda.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 2,
+          "task_type": "Disease Management Strategy",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "bolesti-kaj-gravot.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 3,
+          "task_type": "High-Stakes Eradication",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 4,
+          "task_type": "Pest Lifecycle Planning",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 5,
+          "task_type": "Irrigation Setup & Disease Prevention",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 6,
+          "task_type": "Precision Agriculture Operations",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 7,
+          "task_type": "Potato Post-planting Strategy",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Sadenje-na-kompiri.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 8,
+          "task_type": "Potato Storage Strategic Planning",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 9,
+          "task_type": "Inter-row Space Strategy",
+          "expected_source": "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+            "27132456279Cveklo.pdf",
+            "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+            "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 10,
+          "task_type": "Integrated Pest Management",
+          "expected_source": "Jabolkova-krvava-voska.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Jabolkova-krvava-voska.pdf",
+            "zastita-na-jabolko.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "Odgleduvanje-na-jagoda.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 11,
+          "task_type": "Orchard Establishment & Planting Protocol",
+          "expected_source": "Podignuvanje_na_ovosen_nasad.pdf",
+          "first_hit_rank": 3,
+          "retrieved_sources": [
+            "sadenje-na-ovoski.pdf",
+            "sadenje-na-ovoski.pdf",
+            "Podignuvanje_na_ovosen_nasad.pdf",
+            "odgleduvanje-na-kapini.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 12,
+          "task_type": "Pollination & Apiary Management",
+          "expected_source": "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+            "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+            "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+            "24113510295Cuvanje_na_svezo_ovosje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 13,
+          "task_type": "Late Spring Frost Protection",
+          "expected_source": "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Preporaka-do-ovostarite.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 14,
+          "task_type": "Apple Harvest Management & Logistics",
+          "expected_source": "berba-kaj-jabolkata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "berba-kaj-jabolkata.pdf",
+            "berba-kaj-jabolkata.pdf",
+            "berba-kaj-jabolkata.pdf",
+            "berba-kaj-jabolkata.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 15,
+          "task_type": "Cold Storage Technical Specifications",
+          "expected_source": "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "24113510295Cuvanje_na_svezo_ovosje.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 16,
+          "task_type": "Apple Pest & Disease Seasonal Program",
+          "expected_source": "zastita-na-jabolko.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "zastita-na-jabolko.pdf",
+            "Zastita-na-vinovata-loza-od-bolesti-i-stetnici.pdf",
+            "Zimska-zastita-na-ovoskite.pdf",
+            "Jabolkova-krvava-voska.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 17,
+          "task_type": "Fruit Thinning & Alternate Bearing Management",
+          "expected_source": "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+            "Gubrenje-so-azotni-gubriva-prihrana.pdf",
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+            "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 18,
+          "task_type": "Cherry Fruit Fly Control Strategy",
+          "expected_source": "Navremena-zastita-od-cresova-muva.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 19,
+          "task_type": "Winter Fruit Pruning Mechanics",
+          "expected_source": "Zimska-rezidba-na-ovoski.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Rezidba_na_aktinidija.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 20,
+          "task_type": "Vineyard Winter Pruning & Guyot System",
+          "expected_source": "rezidba-na-vinova-loza-vo-ord.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "zimska-rezidba-na-vinova-loza.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 21,
+          "task_type": "Winter Frost Bud Viability Assessment",
+          "expected_source": "Proverka-kontrola-na-izmrznati-okca.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "zimska-rezidba-na-vinova-loza.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 22,
+          "task_type": "Vineyard Nitrogen Fertilization Strategy",
+          "expected_source": "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf",
+            "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf",
+            "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 23,
+          "task_type": "Vineyard Weed Management",
+          "expected_source": "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132456279Cveklo.pdf",
+            "odgleduvanje_proleten_dobitocen_grasok.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 24,
+          "task_type": "Wine Grape Harvest Maturity Protocol",
+          "expected_source": "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "Odreduvanje-na-zrelost-na-grozjeto.pdf",
+            "Odreduvanje-na-zrelost-na-grozjeto.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 25,
+          "task_type": "Table Grape Manual Harvesting Standards",
+          "expected_source": "Berenje-na-desertno-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Berenje-na-desertno-grozje.pdf",
+            "Berenje-na-desertno-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 26,
+          "task_type": "Greenhouse Tomato Seedling Management",
+          "expected_source": "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Nega_na_domati_vo_zastiten_prostor.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 27,
+          "task_type": "Greenhouse Cucumber Pathology & Fertigation",
+          "expected_source": "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Podgotovki_vo_plastenicite_pred_rasaduvanje_na_ranogradinarskite_kulturi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 28,
+          "task_type": "Early Cabbage Greenhouse Fertigation & Harvest",
+          "expected_source": "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "priprema_na_topi_lei_za_rasad.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 29,
+          "task_type": "Industrial Pepper Nutrition & Irrigation Timing",
+          "expected_source": "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "nega-i-berba-na-kurtovska-kapija.pdf",
+            "Nega-na-piperkata.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 30,
+          "task_type": "Onion Downy Mildew Integrated Protection",
+          "expected_source": "Plamenica-na-kromidot.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Plamenica-na-kromidot.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "Sadenje-na-kompiri.pdf",
+            "1316112212Kromid_Proizvodniciklusi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 31,
+          "task_type": "Strawberry Raised-Bed Installation & Frigo Planting",
+          "expected_source": "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "Избор-на-сорти-и-припрема-на-површини-за-расадопроизводство-на-пиперки-во-заштитен-простор.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 32,
+          "task_type": "Kiwifruit Harvesting Criteria & Cold Preservation",
+          "expected_source": "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "Odgleduvanje-i-skladiranje-na-tikva.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 33,
+          "task_type": "Winter Barley Sowing & Pest Thresholds",
+          "expected_source": "seidba-na-ozimi-jacmen.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 34,
+          "task_type": "Bean Pathology & Foliar Hygiene",
+          "expected_source": "bolesti-kaj-gravot.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "bolesti-kaj-gravot.pdf",
+            "bolesti-kaj-gravot.pdf",
+            "bolesti-kaj-gravot.pdf",
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 35,
+          "task_type": "Gastropod IPM & Molluscicide Application",
+          "expected_source": "Zastita_od_polzavi_Gastropoda.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        }
+      ],
+      "retrieval_metrics": {
+        "hit_at_1": 88.57142857142857,
+        "hit_at_3": 100.0,
+        "hit_at_4": 100.0,
+        "mrr": 0.9333333333333332
+      }
+    },
+    "dense_hyde": {
+      "name": "Semantic + HyDE",
+      "scenarios": [
+        {
+          "id": 1,
+          "task_type": "Strategic Planning",
+          "expected_source": "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+          "first_hit_rank": 3,
+          "retrieved_sources": [
+            "odgleduvanje_proleten_dobitocen_grasok.pdf",
+            "Odgleduvanje-na-jagoda.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+            "309265082Podgotovka_na_gradinarska_pocva_za_proizvodstvo_na_rasad_kaj_piperka_i_krastavica.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 2,
+          "task_type": "Disease Management Strategy",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "bolesti-kaj-gravot.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 3,
+          "task_type": "High-Stakes Eradication",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 4,
+          "task_type": "Pest Lifecycle Planning",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 5,
+          "task_type": "Irrigation Setup & Disease Prevention",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 6,
+          "task_type": "Precision Agriculture Operations",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 7,
+          "task_type": "Potato Post-planting Strategy",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "27132456279Cveklo.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 8,
+          "task_type": "Potato Storage Strategic Planning",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 9,
+          "task_type": "Inter-row Space Strategy",
+          "expected_source": "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+            "27132456279Cveklo.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 10,
+          "task_type": "Integrated Pest Management",
+          "expected_source": "Jabolkova-krvava-voska.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Jabolkova-krvava-voska.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf",
+            "Jabolkova-krvava-voska.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 11,
+          "task_type": "Orchard Establishment & Planting Protocol",
+          "expected_source": "Podignuvanje_na_ovosen_nasad.pdf",
+          "first_hit_rank": 4,
+          "retrieved_sources": [
+            "sadenje-na-ovoski.pdf",
+            "sadenje-na-ovoski.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+            "Podignuvanje_na_ovosen_nasad.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 12,
+          "task_type": "Pollination & Apiary Management",
+          "expected_source": "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+            "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "nega-i-berba-na-kurtovska-kapija.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 13,
+          "task_type": "Late Spring Frost Protection",
+          "expected_source": "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Preporaka-do-ovostarite.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 14,
+          "task_type": "Apple Harvest Management & Logistics",
+          "expected_source": "berba-kaj-jabolkata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "berba-kaj-jabolkata.pdf",
+            "Cuvanje-na-organska-piperka.pdf",
+            "berba-kaj-jabolkata.pdf",
+            "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 15,
+          "task_type": "Cold Storage Technical Specifications",
+          "expected_source": "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "24113510295Cuvanje_na_svezo_ovosje.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 16,
+          "task_type": "Apple Pest & Disease Seasonal Program",
+          "expected_source": "zastita-na-jabolko.pdf",
+          "first_hit_rank": null,
+          "retrieved_sources": [
+            "Zastita-na-vinovata-loza-od-bolesti-i-stetnici.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "Zimska-zastita-na-ovoskite.pdf",
+            "Zastita-na-vinovata-loza-od-bolesti-i-stetnici.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 17,
+          "task_type": "Fruit Thinning & Alternate Bearing Management",
+          "expected_source": "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+            "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+            "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 18,
+          "task_type": "Cherry Fruit Fly Control Strategy",
+          "expected_source": "Navremena-zastita-od-cresova-muva.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 19,
+          "task_type": "Winter Fruit Pruning Mechanics",
+          "expected_source": "Zimska-rezidba-na-ovoski.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Rezidba_na_aktinidija.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 20,
+          "task_type": "Vineyard Winter Pruning & Guyot System",
+          "expected_source": "rezidba-na-vinova-loza-vo-ord.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "zimska-rezidba-na-vinova-loza.pdf",
+            "zimska-rezidba-na-vinova-loza.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 21,
+          "task_type": "Winter Frost Bud Viability Assessment",
+          "expected_source": "Proverka-kontrola-na-izmrznati-okca.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 22,
+          "task_type": "Vineyard Nitrogen Fertilization Strategy",
+          "expected_source": "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf",
+            "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf",
+            "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 23,
+          "task_type": "Vineyard Weed Management",
+          "expected_source": "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132456279Cveklo.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 24,
+          "task_type": "Wine Grape Harvest Maturity Protocol",
+          "expected_source": "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "Odreduvanje-na-zrelost-na-grozjeto.pdf",
+            "Odreduvanje-na-zrelost-na-grozjeto.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 25,
+          "task_type": "Table Grape Manual Harvesting Standards",
+          "expected_source": "Berenje-na-desertno-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Berenje-na-desertno-grozje.pdf",
+            "Berenje-na-desertno-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 26,
+          "task_type": "Greenhouse Tomato Seedling Management",
+          "expected_source": "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "Odglleduvanje_na_krastavica_vtora_kultura.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 27,
+          "task_type": "Greenhouse Cucumber Pathology & Fertigation",
+          "expected_source": "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Podgotovki_vo_plastenicite_pred_rasaduvanje_na_ranogradinarskite_kulturi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 28,
+          "task_type": "Early Cabbage Greenhouse Fertigation & Harvest",
+          "expected_source": "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "priprema_na_topi_lei_za_rasad.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 29,
+          "task_type": "Industrial Pepper Nutrition & Irrigation Timing",
+          "expected_source": "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "nega-i-berba-na-kurtovska-kapija.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "Nega-na-piperkata.pdf",
+            "Nega-na-piperkata.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 30,
+          "task_type": "Onion Downy Mildew Integrated Protection",
+          "expected_source": "Plamenica-na-kromidot.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Plamenica-na-kromidot.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "Sadenje-na-kompiri.pdf",
+            "1316112212Kromid_Proizvodniciklusi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 31,
+          "task_type": "Strawberry Raised-Bed Installation & Frigo Planting",
+          "expected_source": "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+            "sadenje-na-ovoski.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 32,
+          "task_type": "Kiwifruit Harvesting Criteria & Cold Preservation",
+          "expected_source": "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "Odgleduvanje-i-skladiranje-na-tikva.pdf",
+            "Odgleduvanje-na-tikvicki.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 33,
+          "task_type": "Winter Barley Sowing & Pest Thresholds",
+          "expected_source": "seidba-na-ozimi-jacmen.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 34,
+          "task_type": "Bean Pathology & Foliar Hygiene",
+          "expected_source": "bolesti-kaj-gravot.pdf",
+          "first_hit_rank": 3,
+          "retrieved_sources": [
+            "Preporaka-do-ovostarite.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf",
+            "bolesti-kaj-gravot.pdf",
+            "bolesti-kaj-gravot.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 35,
+          "task_type": "Gastropod IPM & Molluscicide Application",
+          "expected_source": "Zastita_od_polzavi_Gastropoda.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        }
+      ],
+      "retrieval_metrics": {
+        "hit_at_1": 80.0,
+        "hit_at_3": 94.28571428571428,
+        "hit_at_4": 97.14285714285714,
+        "mrr": 0.869047619047619
+      }
+    },
+    "dense_keyword": {
+      "name": "Semantic + Keyword (BM25)",
+      "scenarios": [
+        {
+          "id": 1,
+          "task_type": "Strategic Planning",
+          "expected_source": "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "309265082Podgotovka_na_gradinarska_pocva_za_proizvodstvo_na_rasad_kaj_piperka_i_krastavica.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+            "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf",
+            "Odgleduvanje-na-jagoda.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 2,
+          "task_type": "Disease Management Strategy",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "aisberg.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 3,
+          "task_type": "High-Stakes Eradication",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "bolesti-kaj-gravot.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 4,
+          "task_type": "Pest Lifecycle Planning",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 5,
+          "task_type": "Irrigation Setup & Disease Prevention",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 6,
+          "task_type": "Precision Agriculture Operations",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 7,
+          "task_type": "Potato Post-planting Strategy",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Sadenje-na-kompiri.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 8,
+          "task_type": "Potato Storage Strategic Planning",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 3,
+          "retrieved_sources": [
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 9,
+          "task_type": "Inter-row Space Strategy",
+          "expected_source": "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+            "27132456279Cveklo.pdf",
+            "Prednosti_plodored_gradinarstvo.pdf",
+            "Prednosti_plodored_gradinarstvo.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 10,
+          "task_type": "Integrated Pest Management",
+          "expected_source": "Jabolkova-krvava-voska.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Jabolkova-krvava-voska.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "zastita-na-jabolko.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 11,
+          "task_type": "Orchard Establishment & Planting Protocol",
+          "expected_source": "Podignuvanje_na_ovosen_nasad.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "sadenje-na-ovoski.pdf",
+            "Podignuvanje_na_ovosen_nasad.pdf",
+            "Podignuvanje-na-nov-lozov-nasad.pdf",
+            "Podignuvanje-na-nov-lozov-nasad.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 12,
+          "task_type": "Pollination & Apiary Management",
+          "expected_source": "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+            "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+            "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 13,
+          "task_type": "Late Spring Frost Protection",
+          "expected_source": "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Jabolkova-krvava-voska.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 14,
+          "task_type": "Apple Harvest Management & Logistics",
+          "expected_source": "berba-kaj-jabolkata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "berba-kaj-jabolkata.pdf",
+            "berba-kaj-jabolkata.pdf",
+            "berba-kaj-jabolkata.pdf",
+            "Odgleduvanje-na-jagoda.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 15,
+          "task_type": "Cold Storage Technical Specifications",
+          "expected_source": "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "24113510295Cuvanje_na_svezo_ovosje.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 16,
+          "task_type": "Apple Pest & Disease Seasonal Program",
+          "expected_source": "zastita-na-jabolko.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "zastita-na-jabolko.pdf",
+            "Zastita-na-vinovata-loza-od-bolesti-i-stetnici.pdf",
+            "Zimska-zastita-na-ovoskite.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 17,
+          "task_type": "Fruit Thinning & Alternate Bearing Management",
+          "expected_source": "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Gubrenje-so-azotni-gubriva-prihrana.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 18,
+          "task_type": "Cherry Fruit Fly Control Strategy",
+          "expected_source": "Navremena-zastita-od-cresova-muva.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132456279Cveklo.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 19,
+          "task_type": "Winter Fruit Pruning Mechanics",
+          "expected_source": "Zimska-rezidba-na-ovoski.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Rezidba_na_aktinidija.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 20,
+          "task_type": "Vineyard Winter Pruning & Guyot System",
+          "expected_source": "rezidba-na-vinova-loza-vo-ord.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "zimska-rezidba-na-vinova-loza.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 21,
+          "task_type": "Winter Frost Bud Viability Assessment",
+          "expected_source": "Proverka-kontrola-na-izmrznati-okca.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 22,
+          "task_type": "Vineyard Nitrogen Fertilization Strategy",
+          "expected_source": "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+            "Osnovna-obrabotka-na-pocvata-i-gubrenje-na-lozjata-vo-rod.pdf",
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf",
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 23,
+          "task_type": "Vineyard Weed Management",
+          "expected_source": "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 24,
+          "task_type": "Wine Grape Harvest Maturity Protocol",
+          "expected_source": "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "Odreduvanje-na-zrelost-na-grozjeto.pdf",
+            "Nega-na-lubenica.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 25,
+          "task_type": "Table Grape Manual Harvesting Standards",
+          "expected_source": "Berenje-na-desertno-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Berenje-na-desertno-grozje.pdf",
+            "Berenje-na-desertno-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "2713125578Proizvodstvonacrvenovinovodomasniuslovi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 26,
+          "task_type": "Greenhouse Tomato Seedling Management",
+          "expected_source": "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Nega_na_domati_vo_zastiten_prostor.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 27,
+          "task_type": "Greenhouse Cucumber Pathology & Fertigation",
+          "expected_source": "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 28,
+          "task_type": "Early Cabbage Greenhouse Fertigation & Harvest",
+          "expected_source": "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 29,
+          "task_type": "Industrial Pepper Nutrition & Irrigation Timing",
+          "expected_source": "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "nega-i-berba-na-kurtovska-kapija.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 30,
+          "task_type": "Onion Downy Mildew Integrated Protection",
+          "expected_source": "Plamenica-na-kromidot.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Plamenica-na-kromidot.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "1316112212Kromid_Proizvodniciklusi.pdf",
+            "1316112212Kromid_Proizvodniciklusi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 31,
+          "task_type": "Strawberry Raised-Bed Installation & Frigo Planting",
+          "expected_source": "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+            "Избор-на-сорти-и-припрема-на-површини-за-расадопроизводство-на-пиперки-во-заштитен-простор.pdf",
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 32,
+          "task_type": "Kiwifruit Harvesting Criteria & Cold Preservation",
+          "expected_source": "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "Cuvanje-na-organska-piperka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 33,
+          "task_type": "Winter Barley Sowing & Pest Thresholds",
+          "expected_source": "seidba-na-ozimi-jacmen.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 34,
+          "task_type": "Bean Pathology & Foliar Hygiene",
+          "expected_source": "bolesti-kaj-gravot.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "bolesti-kaj-gravot.pdf",
+            "bolesti-kaj-gravot.pdf",
+            "bolesti-kaj-gravot.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 35,
+          "task_type": "Gastropod IPM & Molluscicide Application",
+          "expected_source": "Zastita_od_polzavi_Gastropoda.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        }
+      ],
+      "retrieval_metrics": {
+        "hit_at_1": 85.71428571428571,
+        "hit_at_3": 100.0,
+        "hit_at_4": 100.0,
+        "mrr": 0.9238095238095236
+      }
+    },
+    "dense_keyword_meta": {
+      "name": "Semantic + Keyword + Metadata",
+      "scenarios": [
+        {
+          "id": 1,
+          "task_type": "Strategic Planning",
+          "expected_source": "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "309265082Podgotovka_na_gradinarska_pocva_za_proizvodstvo_na_rasad_kaj_piperka_i_krastavica.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+            "Odgleduvanje-na-jagoda.pdf",
+            "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 2,
+          "task_type": "Disease Management Strategy",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "aisberg.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 3,
+          "task_type": "High-Stakes Eradication",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 4,
+          "task_type": "Pest Lifecycle Planning",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 5,
+          "task_type": "Irrigation Setup & Disease Prevention",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 6,
+          "task_type": "Precision Agriculture Operations",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 7,
+          "task_type": "Potato Post-planting Strategy",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 8,
+          "task_type": "Potato Storage Strategic Planning",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 9,
+          "task_type": "Inter-row Space Strategy",
+          "expected_source": "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+            "27132456279Cveklo.pdf",
+            "Prednosti_plodored_gradinarstvo.pdf",
+            "24113510295Cuvanje_na_svezo_ovosje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 10,
+          "task_type": "Integrated Pest Management",
+          "expected_source": "Jabolkova-krvava-voska.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Jabolkova-krvava-voska.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "zastita-na-jabolko.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 11,
+          "task_type": "Orchard Establishment & Planting Protocol",
+          "expected_source": "Podignuvanje_na_ovosen_nasad.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Podignuvanje_na_ovosen_nasad.pdf",
+            "Podignuvanje-na-nov-lozov-nasad.pdf",
+            "Podignuvanje-na-nov-lozov-nasad.pdf",
+            "sadenje-na-ovoski.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 12,
+          "task_type": "Pollination & Apiary Management",
+          "expected_source": "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+            "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+            "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 13,
+          "task_type": "Late Spring Frost Protection",
+          "expected_source": "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Jabolkova-krvava-voska.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 14,
+          "task_type": "Apple Harvest Management & Logistics",
+          "expected_source": "berba-kaj-jabolkata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "berba-kaj-jabolkata.pdf",
+            "Odgleduvanje-na-jagoda.pdf",
+            "berba-kaj-jabolkata.pdf",
+            "Nega-na-lubenica.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 15,
+          "task_type": "Cold Storage Technical Specifications",
+          "expected_source": "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "24113510295Cuvanje_na_svezo_ovosje.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 16,
+          "task_type": "Apple Pest & Disease Seasonal Program",
+          "expected_source": "zastita-na-jabolko.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "zastita-na-jabolko.pdf",
+            "Zastita-na-vinovata-loza-od-bolesti-i-stetnici.pdf",
+            "Zimska-zastita-na-ovoskite.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 17,
+          "task_type": "Fruit Thinning & Alternate Bearing Management",
+          "expected_source": "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Gubrenje-so-azotni-gubriva-prihrana.pdf",
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 18,
+          "task_type": "Cherry Fruit Fly Control Strategy",
+          "expected_source": "Navremena-zastita-od-cresova-muva.pdf",
+          "first_hit_rank": 4,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132456279Cveklo.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 19,
+          "task_type": "Winter Fruit Pruning Mechanics",
+          "expected_source": "Zimska-rezidba-na-ovoski.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Rezidba_na_aktinidija.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 20,
+          "task_type": "Vineyard Winter Pruning & Guyot System",
+          "expected_source": "rezidba-na-vinova-loza-vo-ord.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "zimska-rezidba-na-vinova-loza.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 21,
+          "task_type": "Winter Frost Bud Viability Assessment",
+          "expected_source": "Proverka-kontrola-na-izmrznati-okca.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 22,
+          "task_type": "Vineyard Nitrogen Fertilization Strategy",
+          "expected_source": "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf",
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf",
+            "Gubrenje-so-azotni-gubriva-prihrana.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 23,
+          "task_type": "Vineyard Weed Management",
+          "expected_source": "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 24,
+          "task_type": "Wine Grape Harvest Maturity Protocol",
+          "expected_source": "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "Odreduvanje-na-zrelost-na-grozjeto.pdf",
+            "Nega-na-lubenica.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 25,
+          "task_type": "Table Grape Manual Harvesting Standards",
+          "expected_source": "Berenje-na-desertno-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Berenje-na-desertno-grozje.pdf",
+            "Berenje-na-desertno-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 26,
+          "task_type": "Greenhouse Tomato Seedling Management",
+          "expected_source": "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Nega_na_domati_vo_zastiten_prostor.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 27,
+          "task_type": "Greenhouse Cucumber Pathology & Fertigation",
+          "expected_source": "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 28,
+          "task_type": "Early Cabbage Greenhouse Fertigation & Harvest",
+          "expected_source": "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "Mamestra-brassicae.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 29,
+          "task_type": "Industrial Pepper Nutrition & Irrigation Timing",
+          "expected_source": "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "Nega-na-piperkata.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 30,
+          "task_type": "Onion Downy Mildew Integrated Protection",
+          "expected_source": "Plamenica-na-kromidot.pdf",
+          "first_hit_rank": 4,
+          "retrieved_sources": [
+            "1316112212Kromid_Proizvodniciklusi.pdf",
+            "1316112212Kromid_Proizvodniciklusi.pdf",
+            "1316112212Kromid_Proizvodniciklusi.pdf",
+            "Plamenica-na-kromidot.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 31,
+          "task_type": "Strawberry Raised-Bed Installation & Frigo Planting",
+          "expected_source": "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "sadenje-na-ovoski.pdf",
+            "odgleduvanje-na-kapini.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 32,
+          "task_type": "Kiwifruit Harvesting Criteria & Cold Preservation",
+          "expected_source": "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "Cuvanje-na-organska-piperka.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 33,
+          "task_type": "Winter Barley Sowing & Pest Thresholds",
+          "expected_source": "seidba-na-ozimi-jacmen.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+            "seidba-na-ozimi-jacmen.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 34,
+          "task_type": "Bean Pathology & Foliar Hygiene",
+          "expected_source": "bolesti-kaj-gravot.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "bolesti-kaj-gravot.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf",
+            "bolesti-kaj-gravot.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 35,
+          "task_type": "Gastropod IPM & Molluscicide Application",
+          "expected_source": "Zastita_od_polzavi_Gastropoda.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        }
+      ],
+      "retrieval_metrics": {
+        "hit_at_1": 88.57142857142857,
+        "hit_at_3": 94.28571428571428,
+        "hit_at_4": 100.0,
+        "mrr": 0.9285714285714286
+      }
+    },
+    "full_4path": {
+      "name": "Full 4-Path System (Proposed)",
+      "scenarios": [
+        {
+          "id": 1,
+          "task_type": "Strategic Planning",
+          "expected_source": "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "309265082Podgotovka_na_gradinarska_pocva_za_proizvodstvo_na_rasad_kaj_piperka_i_krastavica.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+            "Odgleduvanje-na-jagoda.pdf",
+            "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 2,
+          "task_type": "Disease Management Strategy",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "aisberg.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 3,
+          "task_type": "High-Stakes Eradication",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 4,
+          "task_type": "Pest Lifecycle Planning",
+          "expected_source": "Bolesti-i-stetnici-kaj-lesnik.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "integralna_zastita_vo_gradinarstvoto.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 5,
+          "task_type": "Irrigation Setup & Disease Prevention",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 6,
+          "task_type": "Precision Agriculture Operations",
+          "expected_source": "navodnuvanje_kapka_po_kapka.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "navodnuvanje_kapka_po_kapka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 7,
+          "task_type": "Potato Post-planting Strategy",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf",
+            "Sadenje-na-kompiri.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 8,
+          "task_type": "Potato Storage Strategic Planning",
+          "expected_source": "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf",
+            "2211346451Skladiranje_na_kompiri2.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 9,
+          "task_type": "Inter-row Space Strategy",
+          "expected_source": "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf",
+            "27132456279Cveklo.pdf",
+            "24113510295Cuvanje_na_svezo_ovosje.pdf",
+            "Prednosti_plodored_gradinarstvo.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 10,
+          "task_type": "Integrated Pest Management",
+          "expected_source": "Jabolkova-krvava-voska.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Jabolkova-krvava-voska.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "Jabolkova-krvava-voska.pdf",
+            "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 11,
+          "task_type": "Orchard Establishment & Planting Protocol",
+          "expected_source": "Podignuvanje_na_ovosen_nasad.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Podignuvanje_na_ovosen_nasad.pdf",
+            "Podignuvanje-na-nov-lozov-nasad.pdf",
+            "Podignuvanje-na-nov-lozov-nasad.pdf",
+            "sadenje-na-ovoski.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 12,
+          "task_type": "Pollination & Apiary Management",
+          "expected_source": "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf",
+            "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Boranija.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 13,
+          "task_type": "Late Spring Frost Protection",
+          "expected_source": "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "Preporaka-do-ovostarite.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 14,
+          "task_type": "Apple Harvest Management & Logistics",
+          "expected_source": "berba-kaj-jabolkata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "berba-kaj-jabolkata.pdf",
+            "berba-kaj-jabolkata.pdf",
+            "Nega-na-lubenica.pdf",
+            "Odgleduvanje-na-jagoda.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 15,
+          "task_type": "Cold Storage Technical Specifications",
+          "expected_source": "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "24113510295Cuvanje_na_svezo_ovosje.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf",
+            "cuvanje-na-jabolkata-vo-ladilnici.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 16,
+          "task_type": "Apple Pest & Disease Seasonal Program",
+          "expected_source": "zastita-na-jabolko.pdf",
+          "first_hit_rank": null,
+          "retrieved_sources": [
+            "Zimska-zastita-na-ovoskite.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "Zastita-na-vinovata-loza-od-bolesti-i-stetnici.pdf",
+            "Zastita-na-vinovata-loza-od-bolesti-i-stetnici.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 17,
+          "task_type": "Fruit Thinning & Alternate Bearing Management",
+          "expected_source": "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+            "Zimska-rezidba-na-ovoski.pdf",
+            "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf",
+            "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 18,
+          "task_type": "Cherry Fruit Fly Control Strategy",
+          "expected_source": "Navremena-zastita-od-cresova-muva.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "Navremena-zastita-od-cresova-muva.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "27132456279Cveklo.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 19,
+          "task_type": "Winter Fruit Pruning Mechanics",
+          "expected_source": "Zimska-rezidba-na-ovoski.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Zimska-rezidba-na-ovoski.pdf",
+            "Rezidba_na_aktinidija.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 20,
+          "task_type": "Vineyard Winter Pruning & Guyot System",
+          "expected_source": "rezidba-na-vinova-loza-vo-ord.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "zimska-rezidba-na-vinova-loza.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 21,
+          "task_type": "Winter Frost Bud Viability Assessment",
+          "expected_source": "Proverka-kontrola-na-izmrznati-okca.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "Proverka-kontrola-na-izmrznati-okca.pdf",
+            "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf",
+            "rezidba-na-vinova-loza-vo-ord.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 22,
+          "task_type": "Vineyard Nitrogen Fertilization Strategy",
+          "expected_source": "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf",
+            "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf",
+            "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 23,
+          "task_type": "Vineyard Weed Management",
+          "expected_source": "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Unistuvanje-na-pleveli-vo-lozjata.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf",
+            "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 24,
+          "task_type": "Wine Grape Harvest Maturity Protocol",
+          "expected_source": "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "Odreduvanje-na-zrelost-na-grozjeto.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "Nega-na-lubenica.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 25,
+          "task_type": "Table Grape Manual Harvesting Standards",
+          "expected_source": "Berenje-na-desertno-grozje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Berenje-na-desertno-grozje.pdf",
+            "Berenje-na-desertno-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf",
+            "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 26,
+          "task_type": "Greenhouse Tomato Seedling Management",
+          "expected_source": "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Производство-на-расад-од-домати-во-заштитен-простор.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf",
+            "Nega_na_domati_vo_zastiten_prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 27,
+          "task_type": "Greenhouse Cucumber Pathology & Fertigation",
+          "expected_source": "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf",
+            "27132321543Tehnologijanaodgleduvanjenakompir.pdf",
+            "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 28,
+          "task_type": "Early Cabbage Greenhouse Fertigation & Harvest",
+          "expected_source": "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf",
+            "Mamestra-brassicae.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 29,
+          "task_type": "Industrial Pepper Nutrition & Irrigation Timing",
+          "expected_source": "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf",
+            "Nega-na-piperkata.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 30,
+          "task_type": "Onion Downy Mildew Integrated Protection",
+          "expected_source": "Plamenica-na-kromidot.pdf",
+          "first_hit_rank": 3,
+          "retrieved_sources": [
+            "1316112212Kromid_Proizvodniciklusi.pdf",
+            "1316112212Kromid_Proizvodniciklusi.pdf",
+            "Plamenica-na-kromidot.pdf",
+            "1316112212Kromid_Proizvodniciklusi.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 31,
+          "task_type": "Strawberry Raised-Bed Installation & Frigo Planting",
+          "expected_source": "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Tehnologija-za-podiganje-na-jagodov-nasad.pdf",
+            "sadenje-na-ovoski.pdf",
+            "sadenje-na-ovoski.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 32,
+          "task_type": "Kiwifruit Harvesting Criteria & Cold Preservation",
+          "expected_source": "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf",
+            "Cuvanje-na-organska-piperka.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 33,
+          "task_type": "Winter Barley Sowing & Pest Thresholds",
+          "expected_source": "seidba-na-ozimi-jacmen.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-jacmen.pdf",
+            "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf",
+            "seidba-na-ozimi-jacmen.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 34,
+          "task_type": "Bean Pathology & Foliar Hygiene",
+          "expected_source": "bolesti-kaj-gravot.pdf",
+          "first_hit_rank": 2,
+          "retrieved_sources": [
+            "integralna_zastita_vo_gradinarstvoto.pdf",
+            "bolesti-kaj-gravot.pdf",
+            "Bolesti-i-stetnici-kaj-lesnik.pdf",
+            "bolesti-kaj-gravot.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        },
+        {
+          "id": 35,
+          "task_type": "Gastropod IPM & Molluscicide Application",
+          "expected_source": "Zastita_od_polzavi_Gastropoda.pdf",
+          "first_hit_rank": 1,
+          "retrieved_sources": [
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Zastita_od_polzavi_Gastropoda.pdf",
+            "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf"
+          ],
+          "score": null,
+          "model_answer": "",
+          "answer_preview": ""
+        }
+      ],
+      "retrieval_metrics": {
+        "hit_at_1": 82.85714285714286,
+        "hit_at_3": 97.14285714285714,
+        "hit_at_4": 97.14285714285714,
+        "mrr": 0.8952380952380952
+      }
+    }
+  }
+}

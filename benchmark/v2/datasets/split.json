@@ -1,0 +1,398 @@
+{
+ "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf": {
+  "set": "test",
+  "topic": "pumpkins and melons"
+ },
+ "Odgleduvanje-i-skladiranje-na-tikva.pdf": {
+  "set": "test",
+  "topic": "pumpkins and melons"
+ },
+ "Odgleduvanje-na-tikvicki.pdf": {
+  "set": "test",
+  "topic": "pumpkins and melons"
+ },
+ "Nega-na-lubenica.pdf": {
+  "set": "test",
+  "topic": "pumpkins and melons"
+ },
+ "23204022738Modarpatlidzan.pdf": {
+  "set": "test",
+  "topic": "eggplant"
+ },
+ "Odgleduvanje-na-modar-patligan.pdf": {
+  "set": "test",
+  "topic": "eggplant"
+ },
+ "Aronija-melanokarpa.pdf": {
+  "set": "test",
+  "topic": "berries"
+ },
+ "Borovnica.pdf": {
+  "set": "test",
+  "topic": "berries"
+ },
+ "odgleduvanje-na-kapini.pdf": {
+  "set": "test",
+  "topic": "berries"
+ },
+ "Odgleduvanje-na-jagoda.pdf": {
+  "set": "test",
+  "topic": "berries"
+ },
+ "23203835178Karfiol.pdf": {
+  "set": "test",
+  "topic": "leafy, root and other vegetables"
+ },
+ "27132456279Cveklo.pdf": {
+  "set": "test",
+  "topic": "leafy, root and other vegetables"
+ },
+ "БЛИТВА.pdf": {
+  "set": "test",
+  "topic": "leafy, root and other vegetables"
+ },
+ "aisberg.pdf": {
+  "set": "test",
+  "topic": "leafy, root and other vegetables"
+ },
+ "nacini-na-sobiranje-na-spanak.pdf": {
+  "set": "test",
+  "topic": "leafy, root and other vegetables"
+ },
+ "Boranija.pdf": {
+  "set": "test",
+  "topic": "leafy, root and other vegetables"
+ },
+ "2211346451Skladiranje_na_kompiri2.pdf": {
+  "set": "test",
+  "topic": "potato"
+ },
+ "Plamenica_na_kompir.pdf": {
+  "set": "test",
+  "topic": "potato"
+ },
+ "Nega_na_kompir_vo_zastiten_prostor.pdf": {
+  "set": "test",
+  "topic": "potato"
+ },
+ "1316112212Kromid_Proizvodniciklusi.pdf": {
+  "set": "test",
+  "topic": "onion"
+ },
+ "2211258389Rasaduvanje_na_kromid_srebrenjak.pdf": {
+  "set": "test",
+  "topic": "onion"
+ },
+ "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf": {
+  "set": "test",
+  "topic": "plum"
+ },
+ "Rezidba_na_aktinidija.pdf": {
+  "set": "test",
+  "topic": "kiwifruit"
+ },
+ "Odglleduvanje_na_krastavica_vtora_kultura.pdf": {
+  "set": "tune",
+  "topic": "cucumber"
+ },
+ "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf": {
+  "set": "tune",
+  "topic": "cucumber"
+ },
+ "Bumbari-oprasuvaci.pdf": {
+  "set": "tune",
+  "topic": "tomato"
+ },
+ "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf": {
+  "set": "tune",
+  "topic": "tomato"
+ },
+ "Nega_na_domati_vo_zastiten_prostor.pdf": {
+  "set": "tune",
+  "topic": "tomato"
+ },
+ "Nega-na-piperkata.pdf": {
+  "set": "tune",
+  "topic": "pepper"
+ },
+ "Cuvanje-na-organska-piperka.pdf": {
+  "set": "tune",
+  "topic": "pepper"
+ },
+ "nega-i-berba-na-kurtovska-kapija.pdf": {
+  "set": "tune",
+  "topic": "pepper"
+ },
+ "odgleduvanje_proleten_dobitocen_grasok.pdf": {
+  "set": "tune",
+  "topic": "fodder pea"
+ },
+ "Mamestra-brassicae.pdf": {
+  "set": "tune",
+  "topic": "cabbage"
+ },
+ "2713125578Proizvodstvonacrvenovinovodomasniuslovi.pdf": {
+  "set": "train",
+  "topic": "wine"
+ },
+ "Globalno-proizvodstvo-na-vino.pdf": {
+  "set": "train",
+  "topic": "wine"
+ },
+ "plastenici.pdf": {
+  "set": "train",
+  "topic": "greenhouses and seedlings"
+ },
+ "priprema_na_topi_lei_za_rasad.pdf": {
+  "set": "train",
+  "topic": "greenhouses and seedlings"
+ },
+ "kontejnersko_proizvodstvo_na_rasad.pdf": {
+  "set": "train",
+  "topic": "greenhouses and seedlings"
+ },
+ "rasad-vo-gradinarstvoto.pdf": {
+  "set": "train",
+  "topic": "greenhouses and seedlings"
+ },
+ "Podgotovki_vo_plastenicite_pred_rasaduvanje_na_ranogradinarskite_kulturi.pdf": {
+  "set": "train",
+  "topic": "greenhouses and seedlings"
+ },
+ "Расадување-и-нега-на-раноградинарски-култури-под-пластеници.pdf": {
+  "set": "train",
+  "topic": "greenhouses and seedlings"
+ },
+ "Prednosti_plodored_gradinarstvo.pdf": {
+  "set": "train",
+  "topic": "general vegetable practice"
+ },
+ "integralna_zastita_vo_gradinarstvoto.pdf": {
+  "set": "train",
+  "topic": "general vegetable practice"
+ },
+ "Fitosanitarni-i-agrotehniki-merki.pdf": {
+  "set": "train",
+  "topic": "general vegetable practice"
+ },
+ "Gubrenje-so-azotni-gubriva-prihrana.pdf": {
+  "set": "train",
+  "topic": "general vegetable practice"
+ },
+ "integralno-proizvodstvo-na-ovosje.pdf": {
+  "set": "train",
+  "topic": "general fruit practice"
+ },
+ "ulogata-na-ovosjeto-vo-ishranata.pdf": {
+  "set": "train",
+  "topic": "general fruit practice"
+ },
+ "24113510295Cuvanje_na_svezo_ovosje.pdf": {
+  "set": "train",
+  "topic": "general fruit practice"
+ },
+ "Vlijanieto-na-klimatskite-promeni-kaj-vinovata-loza.pdf": {
+  "set": "train",
+  "topic": "vineyard climate and support"
+ },
+ "Postavuvanje_potporna_konstrukcija_vo_novo_zasaden_lozov_nasad.pdf": {
+  "set": "train",
+  "topic": "vineyard climate and support"
+ },
+ "1593549998BERBA_pakuvanje_i_cuvanje_na_aktinidija.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "23163655752Jabolko-TESP_mk.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "27132321543Tehnologijanaodgleduvanjenakompir.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "309265082Podgotovka_na_gradinarska_pocva_za_proizvodstvo_na_rasad_kaj_piperka_i_krastavica.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Berenje-na-desertno-grozje.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Bolesti-i-stetnici-kaj-lesnik.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Gubrenje-na-vinovata-loza-so-azotni-gubriva.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Jabolkova-krvava-voska.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Navremena-zastita-od-cresova-muva.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Odreduvanje-na-zrelost-na-grozjeto.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Odrzuvanje-na-povrsinata-vo-ovosnite-nasadi.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Osnovna-obrabotka-na-pocvata-i-gubrenje-na-lozjata-vo-rod.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Plamenica-na-kromidot.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Podignuvanje-na-nov-lozov-nasad.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Podignuvanje_na_ovosen_nasad.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Preporaka-do-ovostarite.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Proverka-kontrola-na-izmrznati-okca.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Sadenje-na-kompiri.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Sproveduvanje-merki-za-zastita-od-docni-proletni-mrazovi.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Tehnologija-za-podiganje-na-jagodov-nasad.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Ulogata-na-pcelite-vo-oprasuvanje-na-ovoskite.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Unistuvanje-na-pleveli-vo-lozjata.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Zastita-i-prihranuvanje-na-krastavici-vo-zastiten-prostor.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Zastita-na-kompirot-od-stetnici.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Zastita-na-vinovata-loza-od-bolesti-i-stetnici.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Zastita_od_polzavi_Gastropoda.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Zimska-rezidba-na-ovoski.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "Zimska-zastita-na-ovoskite.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "berba-kaj-jabolkata.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "bolesti-kaj-gravot.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "cuvanje-na-jabolkata-vo-ladilnici.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "navodnuvanje_kapka_po_kapka.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "nega-na-novopodignati-lozja.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "odreduvanje-na-vreme-na-berba-na-vinsko-grozje.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "proreduvanje-na-cvetovi-i-plodovi-na-ovoskite.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "rasaduvanje_na_zelka_vo_zastiten_prostor.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "rezidba-na-vinova-loza-vo-ord.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "sadenje-na-ovoski.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "seidba-na-ozimi-jacmen.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "sistemi-na-odgleduvanje-na-jabolka.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "unistuvanje_na_pleveli_vo_lozjata_so_herbicidi.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "zastita-na-jabolko.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ },
+ "zelena-rezidba-na-vinovata-loza.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "zimska-rezidba-na-vinova-loza.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Ѓубрење-на-виновата-лоза-со-азотни-ѓубрива-втора-прихрана.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Избор-на-сорти-и-припрема-на-површини-за-расадопроизводство-на-пиперки-во-заштитен-простор.pdf": {
+  "set": "excluded",
+  "topic": "too close to a test, tuning or Level 5 topic to train on"
+ },
+ "Производство-на-расад-од-домати-во-заштитен-простор.pdf": {
+  "set": "level5",
+  "topic": "used by the 35 Level 5 scenarios"
+ }
+}

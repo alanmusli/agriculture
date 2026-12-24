@@ -4,6 +4,7 @@ AgriRAG Retrieval Ablation & Search Evaluation Suite
 ===================================================
 Addresses Professor's Recommendations for Elsevier (COMPAG):
 1. Ablation of 4 Retrieval Paths:
+   - No retrieval (no_rag): the answer generator without documents
    - Dense Semantic Search only (Path 1)
    - Dense + HyDE (Path 1 + Path 2)
    - Dense + Keyword / BM25 (Path 1 + Path 3)
@@ -13,11 +14,19 @@ Addresses Professor's Recommendations for Elsevier (COMPAG):
    - Hit@1, Hit@3, Hit@k (Recall@k)
    - Mean Reciprocal Rank (MRR)
 3. End-to-End Generative Evaluation via LLM-as-a-Judge:
-   - Factual accuracy scored 0-3 against official APRZ gold advice criteria.
+   - Factual accuracy scored against official APRZ gold advice criteria.
+
+Pipeline reuse: keywords come from QueryProcessor.process, HyDE and retrieval from Retriever,
+and answers from the app's ContextBuilder.generate_final_answer (without live weather data, so
+results are reproducible). Only the judge is benchmark-specific (benchmark/common.py).
+run_benchmark_lvl_5.py is a shortcut into this script (level5.json, no_rag + full_4path).
+
+Use a judge model other than the answering model where possible (--judge-model): a model
+grading its own answers tends to rate them favourably.
 """
 
-import sys, os, json, time, re, argparse
-from typing import Dict, List, Tuple, Any
+import sys, os, time, argparse
+from typing import Dict, List, Any, Optional
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 RAG_DIR = os.path.join(PROJECT_ROOT, "core", "retrieval_augmented_generation")
@@ -25,10 +34,12 @@ sys.path.insert(0, PROJECT_ROOT)
 sys.path.insert(0, RAG_DIR)
 
 from core.retrieval_augmented_generation.retriever import Retriever
+from core.retrieval_augmented_generation.retriever_v2 import RetrieverV2
+from core.retrieval_augmented_generation.query_processor import QueryProcessor
+from core.retrieval_augmented_generation.context_builder import ContextBuilder
 from langchain_ollama import OllamaLLM
-from core.retrieval_augmented_generation.llm_client import extract_weighted_keywords
-from benchmark.run_benchmark import parse_keywords_result
-from core.config import OLLAMA_BASE_URL
+from core.config import OLLAMA_BASE_URL, LLM_MODEL, VLM_MODEL, COLLECTION_NAME, LLM_THINKING, llm_options
+from benchmark.common import load_json, save_json, judge_answer, with_retries
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -38,13 +49,26 @@ DEFAULT_DATASET_PATHS = [
     os.path.join(BASE_DIR, "dataset", "lvl5_short.json")
 ]
 
-DEFAULT_RESULTS_PATH = os.path.join(BASE_DIR, "retrieval_ablation_results.json")
-DEFAULT_CACHE_PATH = os.path.join(BASE_DIR, "ablation_cache.json")
+# benchmark/retrieval_ablation_results.json / ablation_cache.json hold the October results, made with
+# the old standalone answer prompt; everything from new runs goes to benchmark/v2/.
+V2_DIR = os.path.join(BASE_DIR, "v2")
+DEFAULT_RESULTS_PATH = os.path.join(V2_DIR, "retrieval_ablation_results.json")
+DEFAULT_CACHE_PATH = os.path.join(V2_DIR, "ablation_cache.json")
 
 # Define Ablation Configurations
 CONFIGURATIONS = {
+    "no_rag": {
+        "name": "No Retrieval (LLM only)",
+        "use_rag": False,
+        "use_dense": False,
+        "use_hyde": False,
+        "use_keyword": False,
+        "use_metadata": False,
+        "use_bm25": False,
+    },
     "dense_only": {
         "name": "Semantic Search Only (Dense)",
+        "use_rag": True,
         "use_dense": True,
         "use_hyde": False,
         "use_keyword": False,
@@ -53,6 +77,7 @@ CONFIGURATIONS = {
     },
     "dense_hyde": {
         "name": "Semantic + HyDE",
+        "use_rag": True,
         "use_dense": True,
         "use_hyde": True,
         "use_keyword": False,
@@ -61,6 +86,7 @@ CONFIGURATIONS = {
     },
     "dense_keyword": {
         "name": "Semantic + Keyword (BM25)",
+        "use_rag": True,
         "use_dense": True,
         "use_hyde": False,
         "use_keyword": True,
@@ -69,6 +95,7 @@ CONFIGURATIONS = {
     },
     "dense_keyword_meta": {
         "name": "Semantic + Keyword + Metadata",
+        "use_rag": True,
         "use_dense": True,
         "use_hyde": False,
         "use_keyword": True,
@@ -77,6 +104,7 @@ CONFIGURATIONS = {
     },
     "full_4path": {
         "name": "Full 4-Path System (Proposed)",
+        "use_rag": True,
         "use_dense": True,
         "use_hyde": True,
         "use_keyword": True,
@@ -86,20 +114,23 @@ CONFIGURATIONS = {
 }
 
 
-def load_dataset() -> List[Dict]:
+def load_dataset(dataset_path: Optional[str] = None) -> List[Dict]:
+    if dataset_path:
+        data = load_json(dataset_path, None)
+        if data is None:
+            raise FileNotFoundError(f"Dataset not found: {dataset_path}")
+        print(f"[*] Loaded {len(data)} scenarios from: {dataset_path}")
+        return data
     for path in DEFAULT_DATASET_PATHS:
-        if os.path.exists(path):
-            with open(path, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-                if len(data) >= 10:
-                    print(f"[*] Loaded {len(data)} scenarios from: {path}")
-                    return data
+        data = load_json(path, None)
+        if data is not None and len(data) >= 10:
+            print(f"[*] Loaded {len(data)} scenarios from: {path}")
+            return data
     for path in DEFAULT_DATASET_PATHS:
-        if os.path.exists(path):
-            with open(path, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-                print(f"[*] Loaded fallback {len(data)} scenarios from: {path}")
-                return data
+        data = load_json(path, None)
+        if data is not None:
+            print(f"[*] Loaded fallback {len(data)} scenarios from: {path}")
+            return data
     raise FileNotFoundError("Could not find Level 5 benchmark dataset!")
 
 
@@ -110,59 +141,18 @@ def is_doc_match(expected_source: str, chunk_metadata: dict) -> bool:
     chunk_source = chunk_metadata.get("source", "")
     if not chunk_source:
         return False
-    
+
     expected_base = os.path.basename(expected_source).lower().replace(".pdf", "")
     chunk_base = os.path.basename(chunk_source).lower().replace(".pdf", "")
-    
+
     return (expected_base in chunk_base) or (chunk_base in expected_base)
-
-
-def evaluate_with_judge(judge_llm: OllamaLLM, scenario: str, gold_advice: list, model_answer: str) -> int:
-    """Uses LLM-as-a-Judge to score an answer 0-3 against gold criteria."""
-    judge_prompt = (
-        "You are a strict agricultural expert judge. Your task is to evaluate an AI's advice.\n\n"
-        f"FARMER SCENARIO:\n{scenario}\n\n"
-        "REQUIRED GOLD ADVICE POINTS:\n"
-        f"1. {gold_advice[0]}\n"
-        f"2. {gold_advice[1]}\n"
-        f"3. {gold_advice[2]}\n\n"
-        f"AI's GENERATED ANSWER:\n{model_answer}\n\n"
-        "INSTRUCTION:\n"
-        "Count exactly how many of the 3 REQUIRED GOLD ADVICE POINTS are clearly present in the AI's GENERATED ANSWER.\n"
-        "Output ONLY the final score in this exact format: SCORE: X (where X is 0, 1, 2, or 3).\n"
-        "Do not output anything else."
-    )
-    
-    try:
-        raw_score = judge_llm.invoke(judge_prompt)
-        clean_score = re.sub(r'<think>.*?</think>', '', raw_score, flags=re.DOTALL | re.IGNORECASE).strip()
-        match = re.search(r'\d+', clean_score)
-        if match:
-            return min(int(match.group()), 3)
-    except Exception as e:
-        print(f"    [!] Error during judging: {e}")
-    return 0
-
-
-def format_rag_prompt(scenario: str, context: str) -> str:
-    if context:
-        return (
-            "Ти си експерт за земјоделство во Македонија. Врз основа на официјалните прирачници во контекстот, "
-            "одговори на следното сценарио на земјоделецот со конкретни и точни податоци.\n\n"
-            f"КОНТЕКСТ ОД ПРИРАЧНИЦИ:\n{context}\n\n"
-            f"СЦЕНАРИО НА ЗЕМЈОДЕЛЕЦ: {scenario}\n\n"
-            "ОДГОВОР:"
-        )
-    return (
-        "Ти си експерт за земјоделство во Македонија. "
-        "Одговори на следното сценарио на земјоделецот со најдоброто твое знаење.\n\n"
-        f"СЦЕНАРИО НА ЗЕМЈОДЕЛЕЦ: {scenario}\n\n"
-        "ОДГОВОР:"
-    )
 
 
 def generate_latex_table(results: Dict[str, Any]) -> str:
     """Generates LaTeX code for inclusion in the Elsevier paper."""
+    top_k = results["top_k"]
+    max_score = next((c["generation_metrics"]["max_score"] for c in results["configurations"].values()
+                      if "generation_metrics" in c), None)
     latex = []
     latex.append(r"\begin{table}[htbp]")
     latex.append(r"\centering")
@@ -171,28 +161,34 @@ def generate_latex_table(results: Dict[str, Any]) -> str:
     latex.append(r"\label{tab:retrieval_ablation}")
     latex.append(r"\begin{tabular}{lcccccc}")
     latex.append(r"\toprule")
-    latex.append(r"\textbf{Retrieval Configuration} & \textbf{Hit@1} & \textbf{Hit@3} & \textbf{Hit@4} & \textbf{MRR} & \textbf{Score (Max 30)} & \textbf{Accuracy (\%)} \\")
+    latex.append(rf"\textbf{{Retrieval Configuration}} & \textbf{{Hit@1}} & \textbf{{Hit@3}} & \textbf{{Hit@{top_k}}} & "
+                 rf"\textbf{{MRR}} & \textbf{{Score (Max {max_score if max_score is not None else '---'})}} & "
+                 r"\textbf{Accuracy (\%)} \\")
     latex.append(r"\midrule")
-    
+
     for cfg_id, cfg_data in results["configurations"].items():
         name = cfg_data["name"]
-        hit1 = f"{cfg_data['retrieval_metrics']['hit_at_1']:.1f}\\%"
-        hit3 = f"{cfg_data['retrieval_metrics']['hit_at_3']:.1f}\\%"
-        hit4 = f"{cfg_data['retrieval_metrics']['hit_at_4']:.1f}\\%"
-        mrr = f"{cfg_data['retrieval_metrics']['mrr']:.3f}"
-        
+        rm = cfg_data.get("retrieval_metrics")
+        if rm:
+            hit1 = f"{rm['hit_at_1']:.1f}\\%"
+            hit3 = f"{rm['hit_at_3']:.1f}\\%"
+            hitk = f"{rm[f'hit_at_{top_k}']:.1f}\\%"
+            mrr = f"{rm['mrr']:.3f}"
+        else:
+            hit1 = hit3 = hitk = mrr = "---"
+
         if "generation_metrics" in cfg_data:
             score = f"{cfg_data['generation_metrics']['total_score']}"
             acc = f"{cfg_data['generation_metrics']['accuracy']:.1f}\\%"
         else:
             score = "---"
             acc = "---"
-        
+
         bold_prefix = r"\textbf{" if cfg_id == "full_4path" else ""
         bold_suffix = "}" if cfg_id == "full_4path" else ""
-        
-        latex.append(f"{bold_prefix}{name}{bold_suffix} & {hit1} & {hit3} & {hit4} & {mrr} & {score} & {bold_prefix}{acc}{bold_suffix} \\\\")
-        
+
+        latex.append(f"{bold_prefix}{name}{bold_suffix} & {hit1} & {hit3} & {hitk} & {mrr} & {score} & {bold_prefix}{acc}{bold_suffix} \\\\")
+
     latex.append(r"\bottomrule")
     latex.append(r"\end{tabular}")
     latex.append(r"\end{table}")
@@ -202,85 +198,109 @@ def generate_latex_table(results: Dict[str, Any]) -> str:
 def main():
     parser = argparse.ArgumentParser(description="Evaluate Retrieval Ablations and Search Metrics for AgriRAG.")
     parser.add_argument("--retrieval-only", action="store_true", help="Evaluate search retrieval only without running LLM generation/judging.")
-    parser.add_argument("--configs", type=str, default="", help="Comma-separated configurations to test (e.g. dense_only,full_4path). Defaults to all.")
+    parser.add_argument("--configs", type=str, default="", help="Comma-separated configurations to test (e.g. no_rag,full_4path). Defaults to all.")
     parser.add_argument("--top-k", type=int, default=4, help="Top K candidate chunks to retrieve.")
+    parser.add_argument("--answer-model", type=str, default=LLM_MODEL,
+                        help="Ollama model that writes the answers. HyDE and keywords still come from LLM_MODEL.")
+    parser.add_argument("--retriever", choices=["v1", "v2"], default="v1",
+                        help="v1 = retriever.py (original), v2 = retriever_v2.py (improved paths).")
+    parser.add_argument("--dataset", type=str, default="", help="Scenario dataset JSON (default: level5.json).")
     parser.add_argument("--output", type=str, default=DEFAULT_RESULTS_PATH, help="Path to save evaluation results JSON.")
     parser.add_argument("--cache", type=str, default=DEFAULT_CACHE_PATH, help="Path to cache HyDE documents and keywords.")
+    parser.add_argument("--keyword-task", choices=["farmer_question", "land_cover"], default="farmer_question",
+                        help="Keyword-extraction prompt passed to QueryProcessor.process.")
+    parser.add_argument("--judge-model", type=str, default=LLM_MODEL,
+                        help=f"Ollama model that grades the answers (default: {LLM_MODEL}, the answering model).")
     parser.add_argument("--ollama-url", type=str, default=OLLAMA_BASE_URL, help=f"Ollama server URL (default: {OLLAMA_BASE_URL})")
     args = parser.parse_args()
 
-    dataset = load_dataset()
+    dataset = load_dataset(args.dataset or None)
     print(f"[*] Starting Evaluation Suite (Scenarios: {len(dataset)}, Top-K: {args.top_k}, Mode: {'Retrieval-Only' if args.retrieval_only else 'Full End-to-End'})")
     print(f"[*] Remote Ollama Host: {args.ollama_url}")
+    if not args.retrieval_only and args.judge_model == args.answer_model:
+        print(f"[!] The judge is the answering model ({args.answer_model}); prefer --judge-model with a different model.")
     print("=" * 80)
-
-    # Load / Init Cache
-    cache = {"hyde": {}, "keywords": {}}
-    if os.path.exists(args.cache):
-        try:
-            with open(args.cache, 'r', encoding='utf-8') as f:
-                cache = json.load(f)
-            print(f"[*] Loaded cache with {len(cache.get('hyde', {}))} HyDE docs and {len(cache.get('keywords', {}))} keyword sets.")
-        except Exception:
-            pass
 
     # Determine which configs to run
     selected_configs = list(CONFIGURATIONS.keys())
     if args.configs:
         selected_configs = [c.strip() for c in args.configs.split(",") if c.strip() in CONFIGURATIONS]
+    needs_retrieval = any(CONFIGURATIONS[c]["use_rag"] for c in selected_configs)
 
-    # Initialize Retriever
+    # Load / Init Cache. Keywords depend on the keyword prompt, so a cache made with another one is not reused.
+    cache = load_json(args.cache, {})
+    if cache.get("keyword_task") != args.keyword_task:
+        if cache.get("keywords"):
+            print(f"[*] Cache keywords were made with keyword_task={cache.get('keyword_task')}; regenerating them.")
+        cache = {"keyword_task": args.keyword_task, "hyde": cache.get("hyde", {}), "keywords": {}}
+    print(f"[*] Cache: {len(cache['hyde'])} HyDE docs, {len(cache['keywords'])} keyword sets.")
+
+    # Pipeline components (the same classes the app uses)
     print(f"[*] Initializing PGVector Retriever & BGE-M3 Embeddings (via {args.ollama_url})...")
-    retriever = Retriever(llm_model="shennong_agri", top_k=args.top_k, base_url=args.ollama_url)
+    retriever_class = RetrieverV2 if args.retriever == "v2" else Retriever
+    retriever = retriever_class(llm_model=LLM_MODEL, top_k=args.top_k, base_url=args.ollama_url)
+    query_processor = QueryProcessor(llm_model=LLM_MODEL, vlm_model=VLM_MODEL, base_url=args.ollama_url)
 
-    # Initialize LLMs only if needed
-    answering_llm = None
+    context_builder = None
     judge_llm = None
     if not args.retrieval_only:
-        print(f"[*] Initializing Shennong-8B generator and LLM judge (via {args.ollama_url})...")
-        answering_llm = OllamaLLM(model="shennong_agri", temperature=0.2, num_ctx=4096, base_url=args.ollama_url)
-        judge_llm = OllamaLLM(model="shennong_agri", temperature=0.0, num_ctx=4096, base_url=args.ollama_url)
+        print(f"[*] Initializing ContextBuilder ({args.answer_model}) and LLM judge ({args.judge_model}) (via {args.ollama_url})...")
+        context_builder = ContextBuilder(llm_model=args.answer_model, base_url=args.ollama_url)
+        judge_llm = OllamaLLM(model=args.judge_model, temperature=0.0, num_ctx=4096, base_url=args.ollama_url,
+                              **llm_options())
 
     # Step 1: Pre-warm HyDE and Keywords for all scenarios
-    print("\n--- STEP 1: Pre-computing HyDE and Domain Keywords ---")
-    cache_dirty = False
-    for item in dataset:
-        s_id = str(item["id"])
-        scenario_mk = item["scenario_mk"]
-        
-        if s_id not in cache["hyde"]:
-            print(f"  [+] Scenario #{s_id}: Generating HyDE...", end="", flush=True)
-            cache["hyde"][s_id] = retriever.generate_hyde(scenario_mk)
-            cache_dirty = True
-            print(" Done")
-            
-        if s_id not in cache["keywords"]:
-            print(f"  [+] Scenario #{s_id}: Extracting Keywords...", end="", flush=True)
-            raw_kw = extract_weighted_keywords(scenario_mk)
-            cache["keywords"][s_id] = parse_keywords_result(raw_kw)
-            cache_dirty = True
-            print(" Done")
+    if needs_retrieval:
+        print("\n--- STEP 1: Pre-computing HyDE and Domain Keywords ---")
+        for item in dataset:
+            s_id = str(item["id"])
+            scenario_mk = item["scenario_mk"]
+            dirty = False
 
-        if cache_dirty:
-            with open(args.cache, 'w', encoding='utf-8') as f:
-                json.dump(cache, f, ensure_ascii=False, indent=2)
-            cache_dirty = False
+            if s_id not in cache["hyde"]:
+                print(f"  [+] Scenario #{s_id}: Generating HyDE...", end="", flush=True)
+                cache["hyde"][s_id] = with_retries(retriever.generate_hyde, scenario_mk, raise_errors=True)
+                dirty = True
+                print(" Done")
 
+            if s_id not in cache["keywords"]:
+                print(f"  [+] Scenario #{s_id}: Extracting Keywords...", end="", flush=True)
+                _, _, cache["keywords"][s_id] = with_retries(
+                    query_processor.process, scenario_mk, keyword_task=args.keyword_task, raise_errors=True)
+                dirty = True
+                print(" Done")
+
+            if dirty:
+                save_json(args.cache, cache)
+
+    # Results from a run with other settings must not be resumed into this one.
+    settings = {
+        "dataset": os.path.basename(args.dataset) if args.dataset else "default",
+        "top_k": args.top_k,
+        "keyword_task": args.keyword_task,
+        "judge_model": args.judge_model,
+        "answer_generator": "ContextBuilder (no live data)",
+        "collection": COLLECTION_NAME,
+        "llm_thinking": LLM_THINKING,
+    }
+    if args.answer_model != LLM_MODEL:   # same reason: files from default runs lack this key
+        settings["answer_model"] = args.answer_model
+    if args.retriever != "v1":   # v1 files were saved without this key and must stay resumable
+        settings["retriever"] = args.retriever
     all_results = {
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
         "total_scenarios": len(dataset),
         "top_k": args.top_k,
+        "settings": settings,
         "configurations": {}
     }
-    if os.path.exists(args.output):
-        try:
-            with open(args.output, 'r', encoding='utf-8') as f:
-                saved = json.load(f)
-                if isinstance(saved, dict) and "configurations" in saved:
-                    all_results["configurations"] = saved["configurations"]
-                    print(f"[*] Loaded existing progress for configs: {list(all_results['configurations'].keys())}")
-        except Exception as e:
-            print(f"[!] Could not load existing results: {e}")
+    saved = load_json(args.output, None)
+    if isinstance(saved, dict) and "configurations" in saved:
+        if saved.get("settings") != settings:
+            sys.exit(f"[!] {args.output} was produced with different settings "
+                     f"({saved.get('settings')}); pass a different --output.")
+        all_results["configurations"] = saved["configurations"]
+        print(f"[*] Loaded existing progress for configs: {list(all_results['configurations'].keys())}")
 
     # Step 2: Run Evaluation for each configuration
     print("\n--- STEP 2: Running Evaluation Across Ablation Matrix ---")
@@ -289,6 +309,10 @@ def main():
         print(f"\n{'=' * 80}")
         print(f"🔬 Configuration: {cfg['name']} [{cfg_id}]")
         print(f"{'=' * 80}")
+
+        if args.retrieval_only and not cfg["use_rag"]:
+            print("  [-] Nothing to evaluate in retrieval-only mode. Skipping...")
+            continue
 
         # Check if already completed
         if cfg_id in all_results["configurations"]:
@@ -314,37 +338,35 @@ def main():
             for s in all_results["configurations"][cfg_id].get("scenarios", []):
                 existing_scenarios_map[s["id"]] = s
 
+        def count_hit(first_hit_rank):
+            nonlocal hit1_count, hit3_count, hitk_count
+            if first_hit_rank is not None:
+                retrieval_ranks.append(1.0 / first_hit_rank)
+                hit1_count += first_hit_rank == 1
+                hit3_count += first_hit_rank <= 3
+                hitk_count += first_hit_rank <= args.top_k
+                return f"HIT at rank {first_hit_rank}"
+            retrieval_ranks.append(0.0)
+            return "MISS"
+
         for idx, item in enumerate(dataset, 1):
             s_id = str(item["id"])
             item_id = item["id"]
             scenario_mk = item["scenario_mk"]
             gold_advice = item["gold_advice"]
             expected_pdf = item.get("source_pdf", "")
+            # Newer datasets list every manual that answers the question
+            expected_pdfs = item.get("source_pdfs") or [expected_pdf]
 
             # Check if this scenario was already computed
             if item_id in existing_scenarios_map:
                 cached_s = existing_scenarios_map[item_id]
-                first_hit_rank = cached_s.get("first_hit_rank")
                 item_score = cached_s.get("score")
-                retrieved_sources = cached_s.get("retrieved_sources", [])
-                clean_answer = cached_s.get("model_answer", cached_s.get("answer_preview", ""))
-
-                if first_hit_rank is not None:
-                    retrieval_ranks.append(1.0 / first_hit_rank)
-                    if first_hit_rank == 1:
-                        hit1_count += 1
-                    if first_hit_rank <= 3:
-                        hit3_count += 1
-                    if first_hit_rank <= args.top_k:
-                        hitk_count += 1
-                    hit_str = f"HIT at rank {first_hit_rank}"
-                else:
-                    retrieval_ranks.append(0.0)
-                    hit_str = "MISS"
+                hit_str = count_hit(cached_s.get("first_hit_rank")) if cfg["use_rag"] else "no retrieval"
 
                 if item_score is not None and not args.retrieval_only:
                     total_score += item_score
-                    score_str = f"Score: {item_score}/3 [Cached]"
+                    score_str = f"Score: {item_score}/{len(gold_advice)} [Cached]"
                 else:
                     score_str = "N/A [Cached]"
 
@@ -353,59 +375,47 @@ def main():
                 continue
 
             # Execute modular retrieval
-            hyde_doc = cache["hyde"].get(s_id, "")
-            kw_dict = cache["keywords"].get(s_id, {})
-
-            ranked_results = retriever.retrieve(
-                original_query=scenario_mk,
-                weighted_phrase=kw_dict,
-                pregenerated_hyde=hyde_doc,
-                use_dense=cfg["use_dense"],
-                use_hyde=cfg["use_hyde"],
-                use_keyword=cfg["use_keyword"],
-                use_metadata=cfg["use_metadata"],
-                use_bm25=cfg["use_bm25"],
-                top_k=args.top_k
-            )
-
-            # Evaluate Search Quality
+            ranked_results = []
             first_hit_rank = None
             retrieved_sources = []
-            context_snippets = []
+            if cfg["use_rag"]:
+                ranked_results = with_retries(
+                    retriever.retrieve,
+                    original_query=scenario_mk,
+                    weighted_phrase=cache["keywords"].get(s_id, {}),
+                    pregenerated_hyde=cache["hyde"].get(s_id, ""),
+                    use_dense=cfg["use_dense"],
+                    use_hyde=cfg["use_hyde"],
+                    use_keyword=cfg["use_keyword"],
+                    use_metadata=cfg["use_metadata"],
+                    use_bm25=cfg["use_bm25"],
+                    top_k=args.top_k
+                )
 
-            for rank, item_tuple in enumerate(ranked_results, 1):
-                doc = item_tuple[1]
-                src = doc.metadata.get("source", "")
-                retrieved_sources.append(os.path.basename(src))
-                context_snippets.append(doc.page_content)
-
-                if is_doc_match(expected_pdf, doc.metadata) and first_hit_rank is None:
-                    first_hit_rank = rank
-
-            if first_hit_rank is not None:
-                retrieval_ranks.append(1.0 / first_hit_rank)
-                if first_hit_rank == 1:
-                    hit1_count += 1
-                if first_hit_rank <= 3:
-                    hit3_count += 1
-                if first_hit_rank <= args.top_k:
-                    hitk_count += 1
-                hit_str = f"HIT at rank {first_hit_rank}"
+                # Evaluate Search Quality
+                for rank, (_, doc) in enumerate(ranked_results, 1):
+                    retrieved_sources.append(os.path.basename(doc.metadata.get("source", "")))
+                    if first_hit_rank is None and any(is_doc_match(p, doc.metadata) for p in expected_pdfs):
+                        first_hit_rank = rank
+                hit_str = count_hit(first_hit_rank)
             else:
-                retrieval_ranks.append(0.0)
-                hit_str = "MISS"
+                hit_str = "no retrieval"
 
-            # Evaluate Generation & Judging (if not retrieval-only)
+            # Evaluate Generation & Judging (if not retrieval-only): the app's answer generator
             item_score = None
             clean_answer = ""
             if not args.retrieval_only:
-                context = "\n".join(context_snippets)
-                prompt = format_rag_prompt(scenario_mk, context)
-                raw_ans = answering_llm.invoke(prompt)
-                clean_answer = re.sub(r'<think>.*?</think>', '', raw_ans, flags=re.DOTALL | re.IGNORECASE).strip()
-                item_score = evaluate_with_judge(judge_llm, scenario_mk, gold_advice, clean_answer)
+                clean_answer = with_retries(
+                    context_builder.generate_final_answer,
+                    query=scenario_mk,
+                    top_k_docs=ranked_results,
+                    history=None,
+                    use_live_data=False,
+                    verbose=False,
+                )
+                item_score = with_retries(judge_answer, judge_llm, scenario_mk, gold_advice, clean_answer)
                 total_score += item_score
-                score_str = f"Score: {item_score}/3"
+                score_str = f"Score: {item_score}/{len(gold_advice)}"
             else:
                 score_str = "N/A"
 
@@ -427,44 +437,39 @@ def main():
                 "name": cfg["name"],
                 "scenarios": scenario_details
             }
-            with open(args.output, 'w', encoding='utf-8') as f:
-                json.dump(all_results, f, ensure_ascii=False, indent=2)
+            save_json(args.output, all_results)
 
         # Calculate Aggregate Metrics
         n = len(dataset)
-        mrr = sum(retrieval_ranks) / n if n > 0 else 0.0
-        hit1_pct = (hit1_count / n) * 100.0 if n > 0 else 0.0
-        hit3_pct = (hit3_count / n) * 100.0 if n > 0 else 0.0
-        hitk_pct = (hitk_count / n) * 100.0 if n > 0 else 0.0
+        cfg_summary = {"name": cfg["name"], "scenarios": scenario_details}
+        summary_parts = []
 
-        cfg_summary = {
-            "name": cfg["name"],
-            "retrieval_metrics": {
-                "hit_at_1": hit1_pct,
-                "hit_at_3": hit3_pct,
+        if cfg["use_rag"]:
+            mrr = sum(retrieval_ranks) / n if n > 0 else 0.0
+            hitk_pct = (hitk_count / n) * 100.0 if n > 0 else 0.0
+            cfg_summary["retrieval_metrics"] = {
+                "hit_at_1": (hit1_count / n) * 100.0 if n > 0 else 0.0,
+                "hit_at_3": (hit3_count / n) * 100.0 if n > 0 else 0.0,
                 f"hit_at_{args.top_k}": hitk_pct,
                 "mrr": mrr
-            },
-            "scenarios": scenario_details
-        }
+            }
+            summary_parts.append(f"Search MRR={mrr:.3f}, Hit@{args.top_k}={hitk_pct:.1f}%")
 
         if not args.retrieval_only:
-            max_points = n * 3
+            max_points = sum(len(it["gold_advice"]) for it in dataset)
             acc = (total_score / max_points) * 100.0 if max_points > 0 else 0.0
             cfg_summary["generation_metrics"] = {
                 "total_score": total_score,
                 "max_score": max_points,
                 "accuracy": acc
             }
-            print(f"\n>> Results for {cfg['name']}: Search MRR={mrr:.3f}, Hit@{args.top_k}={hitk_pct:.1f}%, LLM Accuracy={acc:.1f}% ({total_score}/{max_points})")
-        else:
-            print(f"\n>> Results for {cfg['name']}: Search MRR={mrr:.3f}, Hit@1={hit1_pct:.1f}%, Hit@{args.top_k}={hitk_pct:.1f}%")
+            summary_parts.append(f"LLM Accuracy={acc:.1f}% ({total_score}/{max_points})")
 
+        print(f"\n>> Results for {cfg['name']}: {', '.join(summary_parts)}")
         all_results["configurations"][cfg_id] = cfg_summary
 
     # Save Results
-    with open(args.output, 'w', encoding='utf-8') as f:
-        json.dump(all_results, f, ensure_ascii=False, indent=2)
+    save_json(args.output, all_results)
     print(f"\n[✓] Results successfully saved to: {args.output}")
 
     # Step 3: Print Comparative Summary
@@ -473,16 +478,22 @@ def main():
     print("=" * 80)
     header = f"{'Configuration':32s} | {'Hit@1':>7s} | {'Hit@3':>7s} | {f'Hit@{args.top_k}':>7s} | {'MRR':>6s}"
     if not args.retrieval_only:
-        header += f" | {'Score':>7s} | {'Accuracy':>9s}"
+        header += f" | {'Score':>9s} | {'Accuracy':>9s}"
     print(header)
     print("-" * len(header))
 
     for cfg_id, cfg_data in all_results["configurations"].items():
-        rm = cfg_data["retrieval_metrics"]
-        row = f"{cfg_data['name']:32s} | {rm['hit_at_1']:6.1f}% | {rm['hit_at_3']:6.1f}% | {rm[f'hit_at_{args.top_k}']:6.1f}% | {rm['mrr']:6.3f}"
+        rm = cfg_data.get("retrieval_metrics")
+        if rm:
+            row = f"{cfg_data['name']:32s} | {rm['hit_at_1']:6.1f}% | {rm['hit_at_3']:6.1f}% | {rm[f'hit_at_{args.top_k}']:6.1f}% | {rm['mrr']:6.3f}"
+        else:
+            row = f"{cfg_data['name']:32s} | {'---':>7s} | {'---':>7s} | {'---':>7s} | {'---':>6s}"
         if not args.retrieval_only:
-            gm = cfg_data["generation_metrics"]
-            row += f" | {gm['total_score']:2d}/{gm['max_score']:2d} | {gm['accuracy']:8.1f}%"
+            gm = cfg_data.get("generation_metrics")
+            if gm:
+                row += f" | {gm['total_score']:3d}/{gm['max_score']:<5d} | {gm['accuracy']:8.1f}%"
+            else:
+                row += f" | {'---':>9s} | {'---':>9s}"
         print(row)
     print("=" * 80)
 

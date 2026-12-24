@@ -7,12 +7,41 @@ Evaluates the role of each retrieval pathway when combining Vision (VLM) + Text 
 on multimodal multiple-choice questions (5_land_cover / AgriBench MK).
 
 Configurations Evaluated:
-1. vlm_only:           Baseline (No RAG) - VLM perception only without document retrieval.
-2. dense_only:         Path 1 (Dense Semantic Search with BGE-M3 using user question).
+1. vlm_only:           Baseline (No RAG) - VLM image description + LLM, no document retrieval.
+2. dense_only:         Path 1 (Dense Semantic Search with BGE-M3 using the retrieval query).
 3. dense_hyde:         Path 1 + Path 2 (Dense Vector + HyDE with multimodal query).
 4. dense_keyword:      Path 1 + Path 3 (Dense Vector + BM25 domain keywords from image/options).
 5. dense_keyword_meta: Path 1 + Path 3 + Path 4 (Dense + Keywords + Metadata filtering).
 6. full_4path:         Full 4-Path Proposed Hybrid System (RRF fusion + BM25 re-ranking).
+7. full_4path_gated:   Full 4-Path + relevance gate: if the best retrieved chunk's bge-m3
+                       similarity to the query is below --gate-threshold, the context is
+                       dropped and the question is answered as in vlm_only.
+
+Retrieval query (--query-mode):
+- question:        the MK question only (original behaviour; near-identical for every
+                   land-cover question, so it retrieves near-identical chunks).
+- question_image:  the MK question + the image description translated to MK (default).
+                   Used for Path 1, BM25 re-ranking and the relevance gate.
+
+All configurations share one prompt; with context, the model is told the context may be
+irrelevant and to use it only if it directly helps.
+
+Pipeline reuse: image description and keywords come from QueryProcessor.process (the app's
+Phase 1, with the land-cover prompts), HyDE and retrieval from Retriever. Only the
+multiple-choice prompt and answer parsing are benchmark-specific (benchmark/common.py).
+run_benchmark.py (full_4path) and vlm_shennong_no_rag.py (vlm_only) are shortcuts into this script.
+
+Everything from new runs goes to benchmark/v2/. VLM descriptions are cached in --cache
+(default: benchmark/v2/vlm_cache.json); HyDE texts and MK translations are cached next to it
+(vlm_cache.hyde.json, vlm_cache.desc_mk.json). benchmark/vlm_cache.json holds the July
+descriptions and is left untouched.
+
+Tuning the gate threshold (tune on questions you will NOT report, e.g. 50-299):
+  python benchmark/evaluate_multimodal_ablation.py --start 50 --limit 250 \
+      --configs vlm_only,full_4path --output benchmark/v2/gate_tuning.json
+  python benchmark/evaluate_multimodal_ablation.py --sweep-gate --output benchmark/v2/gate_tuning.json
+Then report on the held-out questions with the chosen threshold, e.g.:
+  python benchmark/evaluate_multimodal_ablation.py --start 0 --limit 50 --gate-threshold 0.55
 
 Features:
 - Connects to remote Ollama server (set via OLLAMA_BASE_URL in .env).
@@ -31,10 +60,12 @@ sys.path.insert(0, RAG_DIR)
 
 from core.retrieval_augmented_generation.retriever import Retriever
 from langchain_ollama import OllamaLLM
-from core.retrieval_augmented_generation.query_processor import QueryProcessor
-from core.retrieval_augmented_generation.llm_client import extract_keywords_from_description
-from benchmark.run_benchmark import parse_keywords_result
-from core.config import OLLAMA_BASE_URL, LLM_MODEL, VLM_MODEL
+from core.retrieval_augmented_generation.query_processor import QueryProcessor, build_full_context
+from core.config import OLLAMA_BASE_URL, LLM_MODEL, VLM_MODEL, COLLECTION_NAME, LLM_THINKING, llm_options
+from benchmark.common import (
+    resolve_image_path, format_options, build_mcq_prompt, extract_answer_letter, translate_to_mk,
+    with_retries, load_json, save_json,
+)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATASET_CANDIDATES = [
@@ -43,15 +74,20 @@ DATASET_CANDIDATES = [
     os.path.join(BASE_DIR, "dataset", "5_land_cover.json")
 ]
 
-IMAGES_DIR = os.path.join(BASE_DIR, "dataset", "1_images")
-DEFAULT_CACHE_PATH = os.path.join(BASE_DIR, "vlm_cache.json")
-DEFAULT_HYDE_CACHE = os.path.join(BASE_DIR, "multimodal_hyde_cache.json")
-DEFAULT_OUTPUT_PATH = os.path.join(BASE_DIR, "multimodal_ablation_results.json")
+V2_DIR = os.path.join(BASE_DIR, "v2")  # all outputs of new runs; files in benchmark/ itself are the old results
+DEFAULT_CACHE_PATH = os.path.join(V2_DIR, "vlm_cache.json")  # benchmark/vlm_cache.json = July descriptions, untouched
+DEFAULT_OUTPUT_PATH = os.path.join(V2_DIR, "multimodal_ablation_results.json")
 
-# 6 Ablation Configurations
+
+def derived_cache_path(vlm_cache_path: str, kind: str) -> str:
+    """benchmark/v2/vlm_cache.json + 'hyde' -> benchmark/v2/vlm_cache.hyde.json"""
+    root, ext = os.path.splitext(vlm_cache_path)
+    return f"{root}.{kind}{ext or '.json'}"
+
+# Ablation Configurations
 CONFIGURATIONS = {
     "vlm_only": {
-        "name": "VLM-Only Baseline (No RAG)",
+        "name": "VLM + LLM Baseline (No RAG)",
         "use_rag": False,
         "use_dense": False,
         "use_hyde": False,
@@ -104,6 +140,16 @@ CONFIGURATIONS = {
         "use_metadata": True,
         "use_bm25": True,
     },
+    "full_4path_gated": {
+        "name": "Full 4-Path + Relevance Gate",
+        "use_rag": True,
+        "use_dense": True,
+        "use_hyde": True,
+        "use_keyword": True,
+        "use_metadata": True,
+        "use_bm25": True,
+        "gate": True,
+    },
 }
 
 
@@ -118,71 +164,52 @@ def load_dataset(dataset_path: Optional[str] = None) -> List[Dict]:
     raise FileNotFoundError("Could not find multimodal dataset in benchmark/dataset/!")
 
 
-def resolve_image_path(image_name: str) -> Optional[str]:
-    """Resolves whether image exists as .png or .jpg in IMAGES_DIR."""
-    if not image_name:
-        return None
-    p = os.path.join(IMAGES_DIR, image_name)
-    if os.path.exists(p):
-        return p
-    base = os.path.splitext(image_name)[0]
-    for ext in [".jpg", ".jpeg", ".png"]:
-        candidate = os.path.join(IMAGES_DIR, base + ext)
-        if os.path.exists(candidate):
-            return candidate
-    return None
+def build_retrieval_query(question_mk: str, desc_mk: str, desc_en: str, mode: str) -> str:
+    """Fix for near-identical questions: add what the image actually shows to the search query."""
+    if mode == "question":
+        return question_mk
+    desc = desc_mk or desc_en
+    return f"{question_mk}\n{desc}" if desc else question_mk
 
 
-def format_options_text(options: list) -> str:
-    letters = ["A", "B", "C", "D"]
-    parts = []
-    for idx, opt in enumerate(options):
-        if idx < len(letters):
-            parts.append(f"{letters[idx]}) {opt}")
-    return ", ".join(parts)
+def sweep_gate(results: Dict[str, Any], rag_cfg: str = "full_4path", base_cfg: str = "vlm_only") -> None:
+    """Offline threshold sweep for the relevance gate (no Ollama calls).
 
+    The gate is all-or-nothing, so for any threshold t a question's gated answer is the
+    full_4path answer if top_sim >= t, else the vlm_only answer. Both runs must be complete.
+    """
+    cfgs = results.get("configurations", {})
+    if rag_cfg not in cfgs or base_cfg not in cfgs:
+        print(f"[!] Need completed '{base_cfg}' and '{rag_cfg}' runs in this output file to sweep.")
+        return
+    base = {d["image"]: d for d in cfgs[base_cfg]["details"]}
+    rows = [d for d in cfgs[rag_cfg]["details"] if d["image"] in base and d.get("top_sim") is not None]
+    if not rows:
+        print(f"[!] No '{rag_cfg}' details with top_sim found (re-run it with this version of the script).")
+        return
 
-def format_prompt(img_desc: str, context: str, question: str, options: list) -> str:
-    letters = ["A", "B", "C", "D"]
-    formatted_options = []
-    for idx, opt in enumerate(options):
-        if idx < len(letters):
-            formatted_options.append(f"{letters[idx]}) {opt}")
-    options_text = "\n".join(formatted_options)
+    n = len(rows)
+    sims = [d["top_sim"] for d in rows]
+    lo, hi = int(min(sims) * 100), int(max(sims) * 100) + 1
+    thresholds = [-1.0] + [t / 100 for t in range(lo, hi + 1)] + [2.0]
 
-    if context:
-        return (
-            "Ти си експерт за земјоделство и класификација на земјиште. "
-            "Врз основа на контекстот од македонските прирачници и визуелниот опис на сликата, одговори на прашањето.\n\n"
-            f"ОПИС НА СЛИКАТА:\n{img_desc}\n\n"
-            f"КОНТЕКСТ ОД ПРИРАЧНИЦИ:\n{context}\n\n"
-            f"ПРАШАЊЕ: {question}\n"
-            f"ОПЦИИ:\n{options_text}\n\n"
-            "ИНСТРУКЦИЈА: Твојот одговор мора да содржи САМО ЕДНА БУКВА (A, B, C или D) која е точната опција. "
-            "Без никакви дополнителни зборови или објаснувања!"
+    print(f"Relevance-gate sweep on {n} questions (top-chunk similarity range {min(sims):.3f}-{max(sims):.3f})")
+    print(f"{'threshold':>10s} | {'RAG used':>9s} | {'accuracy':>8s}")
+    print("-" * 34)
+    best = None
+    for t in thresholds:
+        used = sum(1 for d in rows if d["top_sim"] >= t)
+        correct = sum(
+            (d["is_correct"] if d["top_sim"] >= t else base[d["image"]]["is_correct"]) for d in rows
         )
-    else:
-        return (
-            "Ти си експерт за земјоделство и класификација на земјиште. "
-            "Врз основа на визуелниот опис на сликата, одговори на прашањето.\n\n"
-            f"ОПИС НА СЛИКАТА:\n{img_desc}\n\n"
-            f"ПРАШАЊЕ: {question}\n"
-            f"ОПЦИИ:\n{options_text}\n\n"
-            "ИНСТРУКЦИЈА: Твојот одговор мора да содржи САМО ЕДНА БУКВА (A, B, C или D) која е точната опција. "
-            "Без никакви дополнителни зборови или објаснувања!"
-        )
-
-
-def extract_answer_letter(raw_response: str) -> str:
-    """Extracts single letter A, B, C, or D strictly from response."""
-    clean = re.sub(r'<think>.*?</think>', '', raw_response, flags=re.DOTALL | re.IGNORECASE).strip()
-    if clean.upper() in ["A", "B", "C", "D"]:
-        return clean.upper()
-    phrase_match = re.search(r'(?:correct answer|answer|одговор)(?: should be| is| е)?\s*[:\.]?\s*([A-D])\b', clean, re.IGNORECASE)
-    if phrase_match:
-        return phrase_match.group(1).upper()
-    backup_match = re.search(r'\b[A-D]\b', clean.upper())
-    return backup_match.group(0) if backup_match else "ERROR"
+        acc = correct / n * 100
+        label = "always" if t < 0 else ("never" if t > 1.5 else f"{t:.2f}")
+        print(f"{label:>10s} | {used:4d}/{n:<4d} | {acc:7.1f}%")
+        if best is None or acc > best[1]:
+            best = (t, acc, label)
+    print("-" * 34)
+    print(f"Best on this split: threshold {best[2]} -> {best[1]:.1f}%")
+    print("Use this threshold on held-out questions only; the number above is optimistic.")
 
 
 def generate_latex_table(results: Dict[str, Any]) -> str:
@@ -234,23 +261,31 @@ def main():
     parser.add_argument("--cache", type=str, default=DEFAULT_CACHE_PATH, help="VLM cache path.")
     parser.add_argument("--ollama-url", type=str, default=OLLAMA_BASE_URL, help=f"Ollama server URL (default: {OLLAMA_BASE_URL})")
     parser.add_argument("--retrieval-only", action="store_true", help="Inspect retrieval path overlap without running final LLM generation.")
+    parser.add_argument("--start", type=int, default=0, help="Index of the first question (use separate ranges for tuning and reporting).")
+    parser.add_argument("--query-mode", choices=["question", "question_image"], default="question_image",
+                        help="Retrieval query: MK question only, or question + MK image description (default).")
+    parser.add_argument("--gate-threshold", type=float, default=None,
+                        help="Relevance gate for full_4path_gated: min bge-m3 similarity of the best chunk.")
+    parser.add_argument("--sweep-gate", action="store_true",
+                        help="Only print a gate-threshold sweep from the vlm_only and full_4path results in --output.")
     args = parser.parse_args()
 
+    if args.sweep_gate:
+        with open(args.output, "r", encoding="utf-8") as f:
+            sweep_gate(json.load(f))
+        return
+
     full_dataset = load_dataset(args.dataset if args.dataset else None)
-    active_dataset = full_dataset[:args.limit]
-    print(f"Total Questions in Dataset: {len(full_dataset)}, Active Evaluation Subset: {len(active_dataset)}")
+    active_dataset = full_dataset[args.start:args.start + args.limit]
+    print(f"Total Questions in Dataset: {len(full_dataset)}, Active Evaluation Subset: "
+          f"{len(active_dataset)} (questions {args.start}-{args.start + len(active_dataset) - 1})")
+    print(f"Retrieval query mode: {args.query_mode} | Gate threshold: {args.gate_threshold}")
     print(f"Remote Ollama Host: {args.ollama_url}")
     print("=" * 80)
 
     # 1. Load VLM Cache
-    vlm_cache = {}
-    if os.path.exists(args.cache):
-        try:
-            with open(args.cache, "r", encoding="utf-8") as f:
-                vlm_cache = json.load(f)
-            print(f"[*] Loaded VLM cache with {len(vlm_cache)} processed images.")
-        except Exception as e:
-            print(f"[!] Warning reading VLM cache: {e}")
+    vlm_cache = load_json(args.cache, {})
+    print(f"[*] Loaded VLM cache with {len(vlm_cache)} processed images.")
 
     # Check for missing images and compute on-the-fly if needed
     missing_items = [item for item in active_dataset if item.get("images") not in vlm_cache]
@@ -263,35 +298,41 @@ def main():
             q_mk = item.get("question_mk", item.get("question", ""))
             opts_mk = item.get("options_mk", item.get("options", []))
 
+            if not resolved_img_path:
+                print(f"  [!] [{idx}/{len(missing_items)}] Image not found, skipping: {img_name}")
+                continue
             print(f"  [+] [{idx}/{len(missing_items)}] Processing VLM for {img_name}...", end="", flush=True)
-            if resolved_img_path and os.path.exists(resolved_img_path):
-                desc = qp.describe_image(resolved_img_path)
-            else:
-                desc = f"Agricultural scene depicting {q_mk}"
 
-            opts_text = format_options_text(opts_mk)
-            raw_kw = extract_keywords_from_description(f"Image description: {desc}\nOptions: {opts_text}")
-            kw_dict = parse_keywords_result(raw_kw)
+            # The app's Phase 1, with the land-cover prompts. The answer options are given to
+            # keyword extraction (only) as extra text.
+            full_context, desc, kw_dict = with_retries(
+                qp.process,
+                q_mk,
+                img_path=resolved_img_path,
+                vlm_task="land_cover",
+                keyword_task="land_cover",
+                keyword_extra=f"Опции: {format_options(opts_mk, sep=', ')}",
+                raise_errors=True,
+            )
 
             vlm_cache[img_name] = {
                 "question_mk": q_mk,
                 "img_desc": desc,
+                "full_context": full_context,
                 "keywords": kw_dict
             }
+            # Save after every image so a crash does not lose the descriptions already generated.
+            save_json(args.cache, vlm_cache)
             print(" Done")
-
-        with open(args.cache, "w", encoding="utf-8") as f:
-            json.dump(vlm_cache, f, ensure_ascii=False, indent=2)
         del qp
 
+    # HyDE texts and MK translations are built from the descriptions, so they live next to
+    # the VLM cache they came from: a new --cache never reuses ones made from old descriptions.
+    hyde_cache_path = derived_cache_path(args.cache, "hyde")
+    desc_mk_cache_path = derived_cache_path(args.cache, "desc_mk")
+
     # 2. HyDE Cache
-    hyde_cache = {}
-    if os.path.exists(DEFAULT_HYDE_CACHE):
-        try:
-            with open(DEFAULT_HYDE_CACHE, "r", encoding="utf-8") as f:
-                hyde_cache = json.load(f)
-        except Exception:
-            pass
+    hyde_cache = load_json(hyde_cache_path, {})
 
     # 3. Determine Configurations
     selected_configs = list(CONFIGURATIONS.keys())
@@ -309,44 +350,72 @@ def main():
             model=LLM_MODEL,
             temperature=0.0,
             num_ctx=3072,
-            num_predict=512,
-            base_url=args.ollama_url
+            num_predict=1024,
+            base_url=args.ollama_url,
+            **llm_options(),
         )
 
     # 4. Checkpoint / Existing Results Loading
+    # Results from a run with other settings must not be resumed into this one.
+    settings = {
+        "dataset": os.path.basename(args.dataset) if args.dataset else "default",
+        "start": args.start,
+        "limit": args.limit,
+        "top_k": args.top_k,
+        "query_mode": args.query_mode,
+        "vlm_cache": os.path.basename(args.cache),
+        "collection": COLLECTION_NAME,
+        "llm_thinking": LLM_THINKING,
+    }
     all_results = {
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
         "total_evaluated": len(active_dataset),
         "top_k": args.top_k,
+        "settings": settings,
         "configurations": {}
     }
-    if os.path.exists(args.output):
-        try:
-            with open(args.output, "r", encoding="utf-8") as f:
-                saved = json.load(f)
-                if isinstance(saved, dict) and "configurations" in saved:
-                    all_results["configurations"] = saved["configurations"]
-                    print(f"[*] Loaded existing progress for: {list(all_results['configurations'].keys())}")
-        except Exception as e:
-            print(f"[!] Warning reading existing results: {e}")
+    saved = load_json(args.output, None)
+    if saved is not None:
+        if isinstance(saved, dict) and "configurations" in saved:
+            if saved.get("settings") != settings:
+                sys.exit(f"[!] {args.output} was produced with different settings "
+                         f"({saved.get('settings')}); pass a different --output.")
+            all_results["configurations"] = saved["configurations"]
+            gated = all_results["configurations"].get("full_4path_gated")
+            if gated and gated.get("gate_threshold") != args.gate_threshold:
+                print("[*] Gate threshold changed; full_4path_gated will be re-run.")
+                del all_results["configurations"]["full_4path_gated"]
+            print(f"[*] Loaded existing progress for: {list(all_results['configurations'].keys())}")
+
+    # 4b. MK translation of image descriptions (for the question_image retrieval query)
+    desc_mk_cache = load_json(desc_mk_cache_path, {})
+    if args.query_mode == "question_image":
+        to_translate = [it.get("images") for it in active_dataset
+                        if it.get("images") in vlm_cache and it.get("images") not in desc_mk_cache]
+        if to_translate:
+            print(f"\n--- Translating {len(to_translate)} image descriptions to Macedonian ---")
+            translator = OllamaLLM(model=LLM_MODEL, temperature=0.0, num_ctx=2048, num_predict=1024,
+                                   base_url=args.ollama_url, **llm_options())
+            for img_name in to_translate:
+                print(f"  [+] {img_name}...", end="", flush=True)
+                desc_mk_cache[img_name] = with_retries(translate_to_mk, translator, vlm_cache[img_name]["img_desc"])
+                print(" Done" if desc_mk_cache[img_name] else " (fallback to English)")
+                save_json(desc_mk_cache_path, desc_mk_cache)
 
     # Pre-generate HyDE where needed
     print("\n--- Pre-warming Multimodal HyDE representations ---")
-    hyde_dirty = False
     for item in active_dataset:
         img_name = item.get("images")
         if img_name not in hyde_cache and img_name in vlm_cache:
             q_mk = item.get("question_mk", item.get("question", ""))
-            desc = vlm_cache[img_name]["img_desc"]
-            hyde_prompt = f"Прашање: {q_mk}\nВизуелен опис на терен: {desc}"
+            cached = vlm_cache[img_name]
+            # Same HyDE input as the app: the full_context from QueryProcessor.process.
+            full_context = cached.get("full_context") or build_full_context(q_mk, cached["img_desc"])
             print(f"  [+] HyDE for {img_name}...", end="", flush=True)
-            h_doc = retriever.generate_hyde(hyde_prompt)
+            h_doc = with_retries(retriever.generate_hyde, full_context, raise_errors=True)
             hyde_cache[img_name] = h_doc
-            hyde_dirty = True
+            save_json(hyde_cache_path, hyde_cache)  # after every item, like the other caches
             print(" Done")
-    if hyde_dirty:
-        with open(DEFAULT_HYDE_CACHE, "w", encoding="utf-8") as f:
-            json.dump(hyde_cache, f, ensure_ascii=False, indent=2)
 
     # 5. Run Evaluation Loop across Configurations
     print("\n--- Running Multimodal Ablation Experiments ---")
@@ -355,6 +424,10 @@ def main():
         print(f"\n{'=' * 80}")
         print(f"🔬 Configuration: {cfg['name']} [{cfg_id}]")
         print(f"{'=' * 80}")
+
+        if cfg.get("gate") and args.gate_threshold is None:
+            print("  [-] Skipping: needs --gate-threshold (pick one with --sweep-gate on a tuning split).")
+            continue
 
         # Check if already completed
         if cfg_id in all_results["configurations"]:
@@ -397,12 +470,17 @@ def main():
             start_t = time.time()
             retrieved_sources = []
             context_text = ""
-            diagnostics = {}
+            top_sim = None
+            gated_out = False
 
             # Execute Retrieval if not VLM-only
             if cfg["use_rag"]:
-                ranked_docs = retriever.retrieve(
-                    original_query=q_mk,
+                retrieval_query = build_retrieval_query(
+                    q_mk, desc_mk_cache.get(img_name, ""), img_desc, args.query_mode
+                )
+                ranked_docs = with_retries(
+                    retriever.retrieve,
+                    original_query=retrieval_query,
                     weighted_phrase=kw_dict,
                     pregenerated_hyde=hyde_doc,
                     use_dense=cfg["use_dense"],
@@ -414,24 +492,29 @@ def main():
                 )
                 retrieved_sources = [os.path.basename(doc.metadata.get("source", "")) for _, doc in ranked_docs]
                 context_text = "\n".join([doc.page_content for _, doc in ranked_docs])
-                diagnostics["retrieved_sources"] = retrieved_sources
+
+                # Relevance of the best chunk, recorded for every RAG config so the gate can be tuned offline.
+                sims = with_retries(retriever.relevance_scores, retrieval_query, [doc for _, doc in ranked_docs])
+                top_sim = round(max(sims), 4) if sims else 0.0
+
+                # Relevance gate: answer without context when nothing retrieved is relevant enough.
+                if cfg.get("gate") and top_sim < args.gate_threshold:
+                    context_text = ""
+                    gated_out = True
 
             # Generate Prediction
             model_answer = "ERROR"
             raw_reply = ""
             if not args.retrieval_only:
-                prompt = format_prompt(
+                prompt = build_mcq_prompt(
                     img_desc=img_desc,
-                    context=context_text,
                     question=q_mk,
-                    options=opts_mk
+                    options=opts_mk,
+                    context=context_text,
                 )
-                try:
-                    raw_reply = text_llm.invoke(prompt)
-                    model_answer = extract_answer_letter(raw_reply)
-                except Exception as e:
-                    print(f"    [!] Error during LLM generation: {e}")
-                    model_answer = "ERROR"
+                # A failed call is retried, then stops the run (resumable); it is never scored as wrong.
+                raw_reply = with_retries(text_llm.invoke, prompt)
+                model_answer = extract_answer_letter(raw_reply)
 
             latency = round(time.time() - start_t, 2)
             total_latencies.append(latency)
@@ -442,8 +525,13 @@ def main():
 
             curr_acc = (correct_count / idx) * 100.0
             match_str = "✓ CORRECT" if is_correct else f"✗ WRONG (Gold: {gold_answer})"
-            sources_preview = f"Sources: {', '.join(retrieved_sources[:2])}" if retrieved_sources else "No RAG"
-            print(f"  [{idx:2d}/{len(active_dataset):2d}] {img_name:15s} | Pred: {model_answer} {match_str:20s} | {sources_preview:35s} | Acc: {curr_acc:5.1f}% ({latency}s)")
+            if not cfg["use_rag"]:
+                sources_preview = "No RAG"
+            elif gated_out:
+                sources_preview = f"Gated out (sim {top_sim:.3f})"
+            else:
+                sources_preview = f"sim {top_sim:.3f} | {', '.join(retrieved_sources[:2])}"
+            print(f"  [{idx:2d}/{len(active_dataset):2d}] {img_name:15s} | Pred: {model_answer} {match_str:20s} | {sources_preview[:60]:60s} | Acc: {curr_acc:5.1f}% ({latency}s)")
 
             details.append({
                 "image": img_name,
@@ -451,8 +539,10 @@ def main():
                 "model_answer": model_answer,
                 "is_correct": is_correct,
                 "retrieved_sources": retrieved_sources,
+                "top_sim": top_sim,
+                "gated_out": gated_out,
                 "latency_seconds": latency,
-                "raw_reply": raw_reply[:150]
+                "raw_reply": raw_reply
             })
 
             # Checkpoint update
@@ -464,8 +554,10 @@ def main():
                 "avg_latency": sum(total_latencies) / len(total_latencies) if total_latencies else 0.0,
                 "details": details
             }
-            with open(args.output, "w", encoding="utf-8") as f:
-                json.dump(all_results, f, ensure_ascii=False, indent=2)
+            if cfg.get("gate"):
+                all_results["configurations"][cfg_id]["gate_threshold"] = args.gate_threshold
+                all_results["configurations"][cfg_id]["rag_used"] = sum(1 for d in details if not d.get("gated_out"))
+            save_json(args.output, all_results)
 
     # 6. Comparative Summary
     print("\n" + "=" * 80)

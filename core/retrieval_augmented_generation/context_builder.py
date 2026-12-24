@@ -3,13 +3,13 @@ from datetime import datetime
 from typing import List, Dict
 from langchain_ollama import OllamaLLM
 from langchain_core.prompts import PromptTemplate
-from core.config import OLLAMA_BASE_URL
+from core.config import OLLAMA_BASE_URL, llm_options
 
 
 class ContextBuilder:
     def __init__(self, llm_model: str = "shennong_agri", base_url: str = None):
         url = base_url if base_url else OLLAMA_BASE_URL
-        self.llm = OllamaLLM(model=llm_model, temperature=0.3, base_url=url)
+        self.llm = OllamaLLM(model=llm_model, temperature=0.3, num_predict=1024, base_url=url, **llm_options())
         self.prompt_template = PromptTemplate(
             template="""Ти си експертски земјоделски советник (Shennong-Agri).
         Твојата задача е да му дадеш прецизен, стручен и љубезен одговор на земјоделецот.
@@ -27,11 +27,39 @@ class ContextBuilder:
         [БАЗА НА ЗНАЕЊЕ (Релевантни документи)]
         {knowledge_base}
         =========================================
+        [ПРЕТХОДЕН РАЗГОВОР (само за контекст)]
+        {history}
+        =========================================
 
         ПРАШАЊЕ ОД ЗЕМЈОДЕЛЕЦОТ: {query}
 
         ТВОЈОТ СТРУЧЕН ОДГОВОР:""",
-            input_variables=["live_data", "knowledge_base", "query"]
+            #input_variables=["live_data", "knowledge_base", "query"]
+            input_variables=["live_data", "knowledge_base", "history", "query"] #dodadeno
+        )
+        # Used when no documents are passed in (no-RAG baseline in the benchmarks; the app
+        # currently returns early before reaching the context builder when nothing is retrieved).
+        self.no_kb_prompt_template = PromptTemplate(
+            template="""Ти си експертски земјоделски советник (Shennong-Agri).
+        Твојата задача е да му дадеш прецизен, стручен и љубезен одговор на земјоделецот.
+
+        ПРАВИЛА:
+        1. Немаш пристап до прирачниците. Одговори според твоето стручно знаење.
+        2. Не измислувај конкретни бројки или податоци за кои не си сигурен.
+        3. Земи ги предвид [ЖИВИТЕ ПОДАТОЦИ] (време, почва) ако се релевантни за советот.
+
+        =========================================
+        [ЖИВИ ПОДАТОЦИ (Надворешни API / Локација)]
+        {live_data}
+        =========================================
+        [ПРЕТХОДЕН РАЗГОВОР (само за контекст)]
+        {history}
+        =========================================
+
+        ПРАШАЊЕ ОД ЗЕМЈОДЕЛЕЦОТ: {query}
+
+        ТВОЈОТ СТРУЧЕН ОДГОВОР:""",
+            input_variables=["live_data", "history", "query"]
         )
 
     def fetch_external_data(self, parcel_location: str = "Skopje") -> str:
@@ -112,18 +140,84 @@ class ContextBuilder:
 
         return formatted_txt
 
+    #dodadeno
+    def format_history(self, history: List[Dict] = None) -> str:
+        if not history:
+            return "Нема претходен разговор."
 
-    def generate_final_answer(self, query: str, top_k_docs: List[tuple], parcel_location="Skopje") -> str:
+        lines = []
+        for msg in history:
+            speaker = "Земјоделец" if msg["role"] == "user" else "Советник"
+            # Trim long messages so the prompt does not grow too large
+            lines.append(f"{speaker}: {msg['content'][:500]}")
+
+        return "\n".join(lines)
+
+
+    # def generate_final_answer(self, query: str, top_k_docs: List[tuple], parcel_location="Skopje") -> str:
+    #     print("Gradenje na finalen odgovor")
+
+    #     live_data_context = self.fetch_external_data(parcel_location)
+    #     knowledge_content = self.format_documents(top_k_docs)
+
+    #     final_prompt = self.prompt_template.format(
+    #         live_data=live_data_context,
+    #         knowledge_base=knowledge_content,
+    #         query=query
+    #     )
+
+    #     in_think_block = False
+    #     buffer = ""
+    #     full_response = ""
+
+    #     for chunk in self.llm.stream(final_prompt):
+    #         buffer += chunk
+
+    #         # Детекција дали влегуваме во <think>
+    #         if "<think>" in buffer:
+    #             in_think_block = True
+    #             buffer = buffer.replace("<think>", "")
+
+    #         # Детекција дали излегуваме од </think>
+    #         if "</think>" in buffer:
+    #             in_think_block = False
+    #             buffer = buffer.split("</think>")[-1]
+
+    #         # Ако не сме во think блок, печатиме во терминал
+    #         if not in_think_block:
+    #             print(buffer, end="", flush=True)
+    #             full_response += buffer  # 2. Accumulate output text
+    #             buffer = ""
+
+    #     print()
+    #     return full_response.strip()
+
+    #dodadeno 
+    def generate_final_answer(self, query: str, top_k_docs: List[tuple], parcel_location="Skopje",
+                              history: List[Dict] = None, use_live_data: bool = True,
+                              verbose: bool = True) -> str:
+        """Phase 3 of the pipeline. Benchmarks call it with use_live_data=False so that results
+        do not depend on the day's weather, and verbose=False to keep the answer off the console."""
         print("Gradenje na finalen odgovor")
 
-        live_data_context = self.fetch_external_data(parcel_location)
-        knowledge_content = self.format_documents(top_k_docs)
+        if use_live_data:
+            live_data_context = self.fetch_external_data(parcel_location)
+        else:
+            live_data_context = "Не се достапни (евалуација без живи податоци)."
 
-        final_prompt = self.prompt_template.format(
-            live_data=live_data_context,
-            knowledge_base=knowledge_content,
-            query=query
-        )
+        if top_k_docs:
+            final_prompt = self.prompt_template.format(
+                live_data=live_data_context,
+                knowledge_base=self.format_documents(top_k_docs),
+                history=self.format_history(history),
+                query=query
+            )
+        else:
+            final_prompt = self.no_kb_prompt_template.format(
+                live_data=live_data_context,
+                history=self.format_history(history),
+                query=query
+            )
 
         in_think_block = False
         buffer = ""
@@ -144,11 +238,14 @@ class ContextBuilder:
 
             # Ако не сме во think блок, печатиме во терминал
             if not in_think_block:
-                print(buffer, end="", flush=True)
+                if verbose:
+                    print(buffer, end="", flush=True)
                 full_response += buffer  # 2. Accumulate output text
                 buffer = ""
 
-        print()
+        if verbose:
+            print()
         return full_response.strip()
+
 
 

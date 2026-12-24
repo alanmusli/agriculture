@@ -1,4 +1,5 @@
 import os, re
+import numpy as np
 from typing import List, Dict, Tuple, Any, Optional
 from langchain_ollama import OllamaEmbeddings
 try:
@@ -8,7 +9,7 @@ except ImportError:
 from langchain_ollama import OllamaLLM
 from rank_bm25 import BM25, BM25Okapi
 
-from core.config import DATABASE_URL, COLLECTION_NAME, LLM_MODEL, EMBEDDING_MODEL, OLLAMA_BASE_URL
+from core.config import DATABASE_URL, COLLECTION_NAME, LLM_MODEL, EMBEDDING_MODEL, OLLAMA_BASE_URL, llm_options
 
 
 class Retriever:
@@ -17,7 +18,9 @@ class Retriever:
         self.base_url = base_url if base_url else OLLAMA_BASE_URL
         self.embeddings = OllamaEmbeddings(model=EMBEDDING_MODEL, base_url=self.base_url)
         active_llm = llm_model if llm_model is not None else LLM_MODEL
-        self.llm = OllamaLLM(model=active_llm, temperature=0.2, num_ctx=3072, base_url=self.base_url)
+        # Used only for the HyDE draft (50-80 words asked).
+        self.llm = OllamaLLM(model=active_llm, temperature=0.2, num_ctx=3072, num_predict=512,
+                             base_url=self.base_url, **llm_options())
         self.vector_store = PGVector(
             embeddings=self.embeddings,
             collection_name=COLLECTION_NAME,
@@ -25,7 +28,9 @@ class Retriever:
             use_jsonb=True
         )
 
-    def generate_hyde(self, query: str) -> str:
+    def generate_hyde(self, query: str, raise_errors: bool = False) -> str:
+        """HyDE draft answer. On failure the app falls back to the query itself; benchmarks pass
+        raise_errors=True so a failed call is retried instead of being cached as a result."""
         prompt = f"""Упатство: Напиши краток, стручен опис (50-80 зборови) кој директно одговара на прашањето.
 Користи стручна земјоделска терминологија како за учебник. Не измислувај непотврдени податоци.
 Прашање: "{query}"
@@ -37,6 +42,8 @@ class Retriever:
             print(f"[HYDE] Uspesno generiran dokument: {hyde_doc[:120]}")
             return hyde_doc
         except Exception as e:
+            if raise_errors:
+                raise
             print(f"Ne uspesno generiranje na HYDE doc, {e}")
 
             return query
@@ -62,6 +69,20 @@ class Retriever:
 
     def _tokenize(self, text: str) -> List[str]:
         return re.findall(r'\b\w+\b', text.lower())
+
+    def relevance_scores(self, query: str, docs: List) -> List[float]:
+        """Cosine similarity (bge-m3) between the query and each document.
+
+        RRF/BM25 scores only say how documents rank against each other; this gives an
+        absolute relevance value that can be compared with a fixed threshold (relevance gate).
+        """
+        if not docs:
+            return []
+        q_vec = np.asarray(self.embeddings.embed_query(query), dtype=float)
+        d_vecs = np.asarray(self.embeddings.embed_documents([doc.page_content for doc in docs]), dtype=float)
+        norms = np.linalg.norm(d_vecs, axis=1) * np.linalg.norm(q_vec)
+        sims = (d_vecs @ q_vec) / np.where(norms == 0, 1.0, norms)
+        return sims.tolist()
 
     # def reciprocal_rank_fusion(self, ranked_lists: List[List], k: int = 60) -> List[Tuple[float, Any]]:
     #     """

@@ -41,12 +41,18 @@ core/models/
 
 # ---- Benchmark caches / scratch ----
 benchmark/*cache*.json
+benchmark/v2/*cache*.json
+benchmark/v2/*.tmp
 benchmark/*_old.json
 benchmark/path4
+latest-changes.md
 
 # ---- Logs ----
 *.log
 logs/
+
+# --- paper ----
+paper/*
 
 # ---- IDE / OS ----
 .idea/

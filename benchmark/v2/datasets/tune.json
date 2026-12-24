@@ -1,0 +1,859 @@
+[
+  {
+    "id": "tune-001",
+    "task_type": "cucumber",
+    "style": "colloquial",
+    "scenario_mk": "Во пластеникот е 38 степени, дали краставицата страда?",
+    "gold_advice": [
+      "Да, над 36°C престанува асимилацијата",
+      "Над 42°C престанува растењето",
+      "Да се засенчи со мрежа и да се проветрува"
+    ],
+    "source_pdf": "Odglleduvanje_na_krastavica_vtora_kultura.pdf",
+    "source_pdfs": [
+      "Odglleduvanje_na_krastavica_vtora_kultura.pdf"
+    ],
+    "evidence": "При температура над 36",
+    "reviewed": false
+  },
+  {
+    "id": "tune-002",
+    "task_type": "cucumber",
+    "style": "symptom",
+    "scenario_mk": "На краставиците им паѓаат цветовите, малку полевав последниве денови.",
+    "gold_advice": [
+      "Причина е сушата во фаза на цветање",
+      "Таа ги намалува приносот и квалитетот",
+      "Почвата редовно да е влажна, околу 65-70% од капацитетот"
+    ],
+    "source_pdf": "Odglleduvanje_na_krastavica_vtora_kultura.pdf",
+    "source_pdfs": [
+      "Odglleduvanje_na_krastavica_vtora_kultura.pdf"
+    ],
+    "evidence": "причинува опаѓање на цветовите",
+    "reviewed": false
+  },
+  {
+    "id": "tune-003",
+    "task_type": "cucumber",
+    "style": "short",
+    "scenario_mk": "За колку дена никнува краставица и на колку степени?",
+    "gold_advice": [
+      "За 5-7 дена",
+      "На 25-28°C",
+      "Минимумот за ртење е 12-13°C"
+    ],
+    "source_pdf": "Odglleduvanje_na_krastavica_vtora_kultura.pdf",
+    "source_pdfs": [
+      "Odglleduvanje_na_krastavica_vtora_kultura.pdf"
+    ],
+    "evidence": "поникнува за 5 - 7 дена",
+    "reviewed": false
+  },
+  {
+    "id": "tune-004",
+    "task_type": "cucumber",
+    "style": "symptom",
+    "scenario_mk": "Лисјата на краставицата ми изгореа од сонце.",
+    "gold_advice": [
+      "Пригор од силно сонце",
+      "Засенчување со специјална мрежа",
+      "Почвата редовно да е влажна"
+    ],
+    "source_pdf": "Odglleduvanje_na_krastavica_vtora_kultura.pdf",
+    "source_pdfs": [
+      "Odglleduvanje_na_krastavica_vtora_kultura.pdf"
+    ],
+    "evidence": "се врши засенчување со специјална мрежа",
+    "reviewed": false
+  },
+  {
+    "id": "tune-005",
+    "task_type": "cucumber",
+    "style": "colloquial",
+    "scenario_mk": "После пролетната култура сакам краставици. Што прво да средам?",
+    "gold_advice": [
+      "Да се исчисти површината од претходната култура",
+      "Добри фитосанитарни мерки",
+      "Ако може, соларизација или термичка дезинфекција на почвата"
+    ],
+    "source_pdf": "Odglleduvanje_na_krastavica_vtora_kultura.pdf",
+    "source_pdfs": [
+      "Odglleduvanje_na_krastavica_vtora_kultura.pdf"
+    ],
+    "evidence": "изврши соларизација или термичка",
+    "reviewed": false
+  },
+  {
+    "id": "tune-006",
+    "task_type": "cucumber",
+    "style": "colloquial",
+    "scenario_mk": "Зошто ми излегуваат криви корнишони, има други краставици до нив?",
+    "gold_advice": [
+      "Опрашување од страна дава деформирани плодови",
+      "Кај партенокарпни хибриди не е потребно опрашување",
+      "Да има изолација од 50-100 м"
+    ],
+    "source_pdf": "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "просторна изолација од околу 50-100 м",
+    "reviewed": false
+  },
+  {
+    "id": "tune-007",
+    "task_type": "cucumber",
+    "style": "short",
+    "scenario_mk": "Колку корнишони по хектар во пластеник?",
+    "gold_advice": [
+      "20.000-30.000 растенија",
+      "Околу 100 см меѓу редовите",
+      "40-50 см во редот"
+    ],
+    "source_pdf": "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "од 20.000 - 30.000 растенија по ха",
+    "reviewed": false
+  },
+  {
+    "id": "tune-008",
+    "task_type": "cucumber",
+    "style": "symptom",
+    "scenario_mk": "Семето од корнишони ми скапа во коцките.",
+    "gold_advice": [
+      "Веројатно преобилно полевање",
+      "Водата го истиснува кислородот",
+      "Семето потоа гние, затоа да се полева умерено"
+    ],
+    "source_pdf": "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "водата го истиснува кислородот",
+    "reviewed": false
+  },
+  {
+    "id": "tune-009",
+    "task_type": "cucumber",
+    "style": "short",
+    "scenario_mk": "Кога се сеат корнишони за преработка надвор?",
+    "gold_advice": [
+      "Во мај",
+      "Кога почвата е најмалку 17°C",
+      "Во заштитен простор времето се одредува самостојно"
+    ],
+    "source_pdf": "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "времето на сеидба на корнишоните е во текот на мај",
+    "reviewed": false
+  },
+  {
+    "id": "tune-010",
+    "task_type": "cucumber",
+    "style": "short",
+    "scenario_mk": "Каква почва сакаат корнишоните?",
+    "gold_advice": [
+      "Топла",
+      "Водопропустлива",
+      "Плодна и богата со хумус"
+    ],
+    "source_pdf": "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "топла, водопропустлива и плодна почва",
+    "reviewed": false
+  },
+  {
+    "id": "tune-011",
+    "task_type": "cucumber",
+    "style": "latin",
+    "scenario_mk": "do kolku stepeni moze kornisonot vo plastenik",
+    "gold_advice": [
+      "Не над 35°C",
+      "Повисоко ги прегорува врвните делови",
+      "Во плодоносење дење 20-30°C, ноќе околу 17-21°C"
+    ],
+    "source_pdf": "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "odgleduvanje_na_kornishoni_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "доаѓа до прегорување на врвните делови",
+    "reviewed": false
+  },
+  {
+    "id": "tune-012",
+    "task_type": "tomato",
+    "style": "colloquial",
+    "scenario_mk": "Каде да ги ставам кутиите со бумбари во пластеник?",
+    "gold_advice": [
+      "На 1-1,5 м висина",
+      "Во сенка, заштитени од директно сонце",
+      "Кога има доволно цветови"
+    ],
+    "source_pdf": "Bumbari-oprasuvaci.pdf",
+    "source_pdfs": [
+      "Bumbari-oprasuvaci.pdf"
+    ],
+    "evidence": "во висина од 1-1,5 метар над почвата",
+    "reviewed": false
+  },
+  {
+    "id": "tune-013",
+    "task_type": "tomato",
+    "style": "symptom",
+    "scenario_mk": "Бумбарите седат во кошница и не излегуваат. Многу е топло.",
+    "gold_advice": [
+      "Над околу 30°C не опрашуваат, туку ги ладат ларвите",
+      "Да се стави сенка",
+      "Да се намали температурата"
+    ],
+    "source_pdf": "Bumbari-oprasuvaci.pdf",
+    "source_pdfs": [
+      "Bumbari-oprasuvaci.pdf"
+    ],
+    "evidence": "остануваат внатре во кошниците",
+    "reviewed": false
+  },
+  {
+    "id": "tune-014",
+    "task_type": "tomato",
+    "style": "short",
+    "scenario_mk": "Колку трае едно семејство бумбари и колку декари покрива?",
+    "gold_advice": [
+      "12-14 недели",
+      "1-2 декари домати",
+      "Зависи од големината на кошницата"
+    ],
+    "source_pdf": "Bumbari-oprasuvaci.pdf",
+    "source_pdfs": [
+      "Bumbari-oprasuvaci.pdf"
+    ],
+    "evidence": "може да опрашува просечно 1-2 декари",
+    "reviewed": false
+  },
+  {
+    "id": "tune-015",
+    "task_type": "tomato",
+    "style": "colloquial",
+    "scenario_mk": "Како да проверам дали бумбарите ги опрашиле доматите?",
+    "gold_advice": [
+      "По кафеави траги на цветовите",
+      "Да се проверат и растенија подалеку од кошницата",
+      "Да се следи и потрошувачката на биоглук"
+    ],
+    "source_pdf": "Bumbari-oprasuvaci.pdf",
+    "source_pdfs": [
+      "Bumbari-oprasuvaci.pdf"
+    ],
+    "evidence": "Видлив индикатор на оплоденоста се траговите на цветовите",
+    "reviewed": false
+  },
+  {
+    "id": "tune-016",
+    "task_type": "tomato",
+    "style": "colloquial",
+    "scenario_mk": "Попладне бумбарите ми бегаат надвор од пластеникот.",
+    "gold_advice": [
+      "Ги привлекуваат диви цветови или овошки надвор",
+      "Попладне да се затворат излезите на кошниците",
+      "Или мрежа на пластеникот и отворите"
+    ],
+    "source_pdf": "Bumbari-oprasuvaci.pdf",
+    "source_pdfs": [
+      "Bumbari-oprasuvaci.pdf"
+    ],
+    "evidence": "употреба на мрежа во пластеникот",
+    "reviewed": false
+  },
+  {
+    "id": "tune-017",
+    "task_type": "tomato",
+    "style": "colloquial",
+    "scenario_mk": "Сакам да прскам домати, а имам бумбари внатре.",
+    "gold_advice": [
+      "Да се провери дали пестицидот е компатибилен",
+      "Некои пестициди ги убиваат",
+      "Зависно од категоријата, кошницата се затвора или се изнесува"
+    ],
+    "source_pdf": "Bumbari-oprasuvaci.pdf",
+    "source_pdfs": [
+      "Bumbari-oprasuvaci.pdf"
+    ],
+    "evidence": "Користењето на некомпатибилни пестициди",
+    "reviewed": false
+  },
+  {
+    "id": "tune-018",
+    "task_type": "tomato",
+    "style": "short",
+    "scenario_mk": "Кога се кинат филизите на домат?",
+    "gold_advice": [
+      "Кога се 5-7 см",
+      "Подоцна трошат храна и остава поголеми рани",
+      "Потоа превентивна заштита"
+    ],
+    "source_pdf": "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf",
+    "source_pdfs": [
+      "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf"
+    ],
+    "evidence": "кога филизите се на 5-7 см",
+    "reviewed": false
+  },
+  {
+    "id": "tune-019",
+    "task_type": "tomato",
+    "style": "short",
+    "scenario_mk": "Со кое ѓубриво доматот да поцрвени и да порасне?",
+    "gold_advice": [
+      "Со повеќе калиум, NPK 2:1:3",
+      "Влијае на растот и бојата на плодовите",
+      "Најдобро според анализа на почвата"
+    ],
+    "source_pdf": "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf",
+    "source_pdfs": [
+      "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf",
+      "Nega_na_domati_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "делува на растењето и бојата на плодовите",
+    "reviewed": false
+  },
+  {
+    "id": "tune-020",
+    "task_type": "tomato",
+    "style": "colloquial",
+    "scenario_mk": "Да ги кинам ли долните листови на доматот?",
+    "gold_advice": [
+      "Да, првите листови по првата берба",
+      "Се повторува по следните берби",
+      "Подобра вентилација и светлина"
+    ],
+    "source_pdf": "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf",
+    "source_pdfs": [
+      "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf"
+    ],
+    "evidence": "После првата берба се закинуваат",
+    "reviewed": false
+  },
+  {
+    "id": "tune-021",
+    "task_type": "tomato",
+    "style": "short",
+    "scenario_mk": "На која висина се врзува домат?",
+    "gold_advice": [
+      "На 30-40 см",
+      "Секое стебло одделно",
+      "Со манила"
+    ],
+    "source_pdf": "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf",
+    "source_pdfs": [
+      "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf"
+    ],
+    "evidence": "кога е на висина од 30-40 см",
+    "reviewed": false
+  },
+  {
+    "id": "tune-022",
+    "task_type": "tomato",
+    "style": "colloquial",
+    "scenario_mk": "Немам бумбари, како да врзат доматите во мал пластеник?",
+    "gold_advice": [
+      "Со хормони на помали површини",
+      "На поголеми површини подобро со бумбари",
+      "Да се внимава на проветрување и температура"
+    ],
+    "source_pdf": "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf",
+    "source_pdfs": [
+      "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf",
+      "Nega_na_domati_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "со хормони на помали површини",
+    "reviewed": false
+  },
+  {
+    "id": "tune-023",
+    "task_type": "tomato",
+    "style": "short",
+    "scenario_mk": "На кој спрат се крши врвот на домат?",
+    "gold_advice": [
+      "Од четвртиот до петтиот спрат",
+      "По заметнување на плодовите",
+      "Плодовите стануваат покрупни"
+    ],
+    "source_pdf": "Nega_na_domati_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_domati_vo_zastiten_prostor.pdf",
+      "Nega-i-berba-na-domati-vo-zastiten-prostor.pdf"
+    ],
+    "evidence": "од четвртиот до петиот спрат",
+    "reviewed": false
+  },
+  {
+    "id": "tune-024",
+    "task_type": "tomato",
+    "style": "short",
+    "scenario_mk": "Кога е првата прихрана на домат по расадување?",
+    "gold_advice": [
+      "По 7-10 дена",
+      "NPK 1:2:1",
+      "Според анализа на почвата"
+    ],
+    "source_pdf": "Nega_na_domati_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_domati_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "Првото прихранување се врши 7 - 10 дена по расадувањето",
+    "reviewed": false
+  },
+  {
+    "id": "tune-025",
+    "task_type": "tomato",
+    "style": "symptom",
+    "scenario_mk": "Доматите ми се многу бујни, а цветот паѓа. Фрлав азот.",
+    "gold_advice": [
+      "Неурамнотежен азот предизвикува паѓање на цветовите",
+      "Да се усогласи со другите елементи",
+      "Во интензивен пораст NPK 1:1:1"
+    ],
+    "source_pdf": "Nega_na_domati_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_domati_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "може да допринесе до опаѓање на цветовите",
+    "reviewed": false
+  },
+  {
+    "id": "tune-026",
+    "task_type": "tomato",
+    "style": "colloquial",
+    "scenario_mk": "Како да имам помалку прскање на доматите?",
+    "gold_advice": [
+      "Отпорни сорти и сертифициран материјал",
+      "Агротехнички и механички мерки",
+      "Сулфур и бакар, и наизменично користење препарати"
+    ],
+    "source_pdf": "Nega_na_domati_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_domati_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "избор на толерантни и отпорни сорти",
+    "reviewed": false
+  },
+  {
+    "id": "tune-027",
+    "task_type": "tomato",
+    "style": "latin",
+    "scenario_mk": "kako da znam kolku da polevam domati vo plastenik",
+    "gold_advice": [
+      "Визуелно",
+      "Со тензиометри",
+      "Со електрични сензори, најдобро но најскапо"
+    ],
+    "source_pdf": "Nega_na_domati_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_domati_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "со тензиометри или со електрични сензори",
+    "reviewed": false
+  },
+  {
+    "id": "tune-028",
+    "task_type": "pepper",
+    "style": "symptom",
+    "scenario_mk": "Пиперката жолтее и и паѓаат цветовите, нивата е тешка и многу полевам.",
+    "gold_advice": [
+      "Прекумерно полевање",
+      "Посебно е штетно на тешки почви",
+      "Да се намали, и се зголемува ризикот од болести"
+    ],
+    "source_pdf": "Nega-na-piperkata.pdf",
+    "source_pdfs": [
+      "Nega-na-piperkata.pdf",
+      "nega-i-berba-na-kurtovska-kapija.pdf"
+    ],
+    "evidence": "При прекумерно наводнување",
+    "reviewed": false
+  },
+  {
+    "id": "tune-029",
+    "task_type": "pepper",
+    "style": "short",
+    "scenario_mk": "На колку дена се полева пиперка во јули?",
+    "gold_advice": [
+      "На секои 7-10 дена",
+      "Од средина на јуни до крајот на август",
+      "Водата да е 20-22°C"
+    ],
+    "source_pdf": "Nega-na-piperkata.pdf",
+    "source_pdfs": [
+      "Nega-na-piperkata.pdf"
+    ],
+    "evidence": "наводнувањето се врши на секои 7 - 10 дена",
+    "reviewed": false
+  },
+  {
+    "id": "tune-030",
+    "task_type": "pepper",
+    "style": "brand",
+    "scenario_mk": "Колку КАН и кога за пиперка?",
+    "gold_advice": [
+      "Првпат 300 кг/ха, 25-30 дена по расадувањето",
+      "Вторпат по 20-25 дена, 200 кг/ха КАН",
+      "Со додаток од 200 кг/ха НПК"
+    ],
+    "source_pdf": "Nega-na-piperkata.pdf",
+    "source_pdfs": [
+      "Nega-na-piperkata.pdf",
+      "nega-i-berba-na-kurtovska-kapija.pdf",
+      "23204136942PiperkaKURTOVSAKAPIJA-Tehnologijanaodgleduvanje.pdf"
+    ],
+    "evidence": "второто 20 - 25 дена после првото",
+    "reviewed": false
+  },
+  {
+    "id": "tune-031",
+    "task_type": "pepper",
+    "style": "colloquial",
+    "scenario_mk": "Претерав со ѓубривото на пиперките, полошо ли е од премалку?",
+    "gold_advice": [
+      "Да, вишокот е поголем проблем",
+      "Лесно се додава, а испирањето е тешко и ризично",
+      "Да се следат pH и EC и да се направи анализа"
+    ],
+    "source_pdf": "Nega-na-piperkata.pdf",
+    "source_pdfs": [
+      "Nega-na-piperkata.pdf"
+    ],
+    "evidence": "тешко и ризично е да се врши испирање",
+    "reviewed": false
+  },
+  {
+    "id": "tune-032",
+    "task_type": "pepper",
+    "style": "short",
+    "scenario_mk": "Кога се бере пиперка по расадување?",
+    "gold_advice": [
+      "60-65 дена кај краткоплодните сорти",
+      "Лутите 15-20 дена порано",
+      "Во техничка зрелост"
+    ],
+    "source_pdf": "Nega-na-piperkata.pdf",
+    "source_pdfs": [
+      "Nega-na-piperkata.pdf"
+    ],
+    "evidence": "кај краткоплодните сорти 60 - 65 дена",
+    "reviewed": false
+  },
+  {
+    "id": "tune-033",
+    "task_type": "pepper",
+    "style": "short",
+    "scenario_mk": "Во кое време од денот се бере пиперка за чување?",
+    "gold_advice": [
+      "Во постудените часови",
+      "Со остри ножици",
+      "Ножиците се дезинфицираат"
+    ],
+    "source_pdf": "Cuvanje-na-organska-piperka.pdf",
+    "source_pdfs": [
+      "Cuvanje-na-organska-piperka.pdf"
+    ],
+    "evidence": "за време на постудените часови",
+    "reviewed": false
+  },
+  {
+    "id": "tune-034",
+    "task_type": "pepper",
+    "style": "colloquial",
+    "scenario_mk": "Колку смее набраната пиперка да стои на сонце?",
+    "gold_advice": [
+      "Најмногу еден час",
+      "Да се стави во сенка",
+      "Што побрзо да се однесе на чување"
+    ],
+    "source_pdf": "Cuvanje-na-organska-piperka.pdf",
+    "source_pdfs": [
+      "Cuvanje-na-organska-piperka.pdf"
+    ],
+    "evidence": "не треба да бидат изложени на сонце повеќе од еден час",
+    "reviewed": false
+  },
+  {
+    "id": "tune-035",
+    "task_type": "pepper",
+    "style": "short",
+    "scenario_mk": "Со што да ги дезинфицирам ножиците за берба на пиперка?",
+    "gold_advice": [
+      "Со 70% алкохол",
+      "По бербата",
+      "Да се користат ракавици и добра хигиена"
+    ],
+    "source_pdf": "Cuvanje-na-organska-piperka.pdf",
+    "source_pdfs": [
+      "Cuvanje-na-organska-piperka.pdf"
+    ],
+    "evidence": "дезинфицираат со 70 % алкохол",
+    "reviewed": false
+  },
+  {
+    "id": "tune-036",
+    "task_type": "pepper",
+    "style": "colloquial",
+    "scenario_mk": "Во какви гајби да ја берам пиперката и до врв ли да ги полнам?",
+    "gold_advice": [
+      "Пластични, лесно се чистат",
+      "Да не се преполни",
+      "Преполните ги гмечат плодовите кога се редат"
+    ],
+    "source_pdf": "Cuvanje-na-organska-piperka.pdf",
+    "source_pdfs": [
+      "Cuvanje-na-organska-piperka.pdf"
+    ],
+    "evidence": "Амбалажата не смее да биде преполна",
+    "reviewed": false
+  },
+  {
+    "id": "tune-037",
+    "task_type": "pepper",
+    "style": "short",
+    "scenario_mk": "Дали пиперка со мала пукнатина оди во втора класа?",
+    "gold_advice": [
+      "Да, со мали суви површински пукнатини",
+      "Вкупно најмногу 3 см",
+      "Не смее да е овената"
+    ],
+    "source_pdf": "Cuvanje-na-organska-piperka.pdf",
+    "source_pdfs": [
+      "Cuvanje-na-organska-piperka.pdf"
+    ],
+    "evidence": "не надминуваат цела кумулативна должина од 3 см",
+    "reviewed": false
+  },
+  {
+    "id": "tune-038",
+    "task_type": "pepper",
+    "style": "short",
+    "scenario_mk": "На колку степени се држи куртовска капија во пластеник?",
+    "gold_advice": [
+      "Сончево 25-28°C",
+      "Облачно 22-25°C",
+      "Не под 16°C"
+    ],
+    "source_pdf": "nega-i-berba-na-kurtovska-kapija.pdf",
+    "source_pdfs": [
+      "nega-i-berba-na-kurtovska-kapija.pdf"
+    ],
+    "evidence": "Не смее температурата да падне под 16",
+    "reviewed": false
+  },
+  {
+    "id": "tune-039",
+    "task_type": "pepper",
+    "style": "short",
+    "scenario_mk": "Растојание за куртовска капија?",
+    "gold_advice": [
+      "70-80 см меѓу редовите",
+      "30 см во редот",
+      "Или дворедни ленти"
+    ],
+    "source_pdf": "nega-i-berba-na-kurtovska-kapija.pdf",
+    "source_pdfs": [
+      "nega-i-berba-na-kurtovska-kapija.pdf"
+    ],
+    "evidence": "а во редот на 30 см",
+    "reviewed": false
+  },
+  {
+    "id": "tune-040",
+    "task_type": "pepper",
+    "style": "colloquial",
+    "scenario_mk": "Кога првпат да ја копам куртовската капија?",
+    "gold_advice": [
+      "15-20 дена по расадувањето",
+      "Првата прихрана по 25-30 дена",
+      "Со КАН, 300 кг/ха"
+    ],
+    "source_pdf": "nega-i-berba-na-kurtovska-kapija.pdf",
+    "source_pdfs": [
+      "nega-i-berba-na-kurtovska-kapija.pdf"
+    ],
+    "evidence": "После 15-20 дена по расадувањето се врши првото окопување",
+    "reviewed": false
+  },
+  {
+    "id": "tune-041",
+    "task_type": "pepper",
+    "style": "colloquial",
+    "scenario_mk": "Колку азот, фосфор и калиум за 35 тони куртовска капија?",
+    "gold_advice": [
+      "Азот 120-140 кг/ха",
+      "Фосфор 80-100 кг/ха",
+      "Калиум 100-160 кг/ха"
+    ],
+    "source_pdf": "nega-i-berba-na-kurtovska-kapija.pdf",
+    "source_pdfs": [
+      "nega-i-berba-na-kurtovska-kapija.pdf"
+    ],
+    "evidence": "80-100 кг/ха фосфор и 100-160 кг/ха калиум",
+    "reviewed": false
+  },
+  {
+    "id": "tune-042",
+    "task_type": "fodder pea",
+    "style": "colloquial",
+    "scenario_mk": "Да фрлам ли шталско ѓубре директно за пролетен грашок?",
+    "gold_advice": [
+      "Не директно на грашокот",
+      "Подобро со претходната култура",
+      "Од минерални, NPK 15:15:15, 250 кг/ха"
+    ],
+    "source_pdf": "odgleduvanje_proleten_dobitocen_grasok.pdf",
+    "source_pdfs": [
+      "odgleduvanje_proleten_dobitocen_grasok.pdf"
+    ],
+    "evidence": "Арското ѓубриво не се користи дирекно",
+    "reviewed": false
+  },
+  {
+    "id": "tune-043",
+    "task_type": "fodder pea",
+    "style": "short",
+    "scenario_mk": "Кога се сее пролетен добиточен грашок?",
+    "gold_advice": [
+      "15 февруари до 15 март",
+      "Некаде и до крајот на март",
+      "На 3-4 см длабочина"
+    ],
+    "source_pdf": "odgleduvanje_proleten_dobitocen_grasok.pdf",
+    "source_pdfs": [
+      "odgleduvanje_proleten_dobitocen_grasok.pdf"
+    ],
+    "evidence": "сеидбата се изведува од 15.02-15.03",
+    "reviewed": false
+  },
+  {
+    "id": "tune-044",
+    "task_type": "fodder pea",
+    "style": "colloquial",
+    "scenario_mk": "Со што да го мешам грашокот за да не легне?",
+    "gold_advice": [
+      "Со рж, јачмен, овес или пченица",
+      "На 100 кг грашок 15-20 кг рж",
+      "Или 20-30 кг овес"
+    ],
+    "source_pdf": "odgleduvanje_proleten_dobitocen_grasok.pdf",
+    "source_pdfs": [
+      "odgleduvanje_proleten_dobitocen_grasok.pdf",
+      "seidba-na-ozimi-dobitocen-grasok-i-graor.pdf"
+    ],
+    "evidence": "Најчесто се сее во смеска со",
+    "reviewed": false
+  },
+  {
+    "id": "tune-045",
+    "task_type": "fodder pea",
+    "style": "brand",
+    "scenario_mk": "Пулсар 40 за грашок, колку и кога?",
+    "gold_advice": [
+      "1-1,2 л/ха",
+      "Во фаза 1-3 тролиста",
+      "Против плевели"
+    ],
+    "source_pdf": "odgleduvanje_proleten_dobitocen_grasok.pdf",
+    "source_pdfs": [
+      "odgleduvanje_proleten_dobitocen_grasok.pdf"
+    ],
+    "evidence": "Пулсар 40 1-1,2 л/ха",
+    "reviewed": false
+  },
+  {
+    "id": "tune-046",
+    "task_type": "fodder pea",
+    "style": "short",
+    "scenario_mk": "Што да сеам после добиточен грашок?",
+    "gold_advice": [
+      "Окопни култури",
+      "Почвата останува богата со азот",
+      "И разровкана"
+    ],
+    "source_pdf": "odgleduvanje_proleten_dobitocen_grasok.pdf",
+    "source_pdfs": [
+      "odgleduvanje_proleten_dobitocen_grasok.pdf"
+    ],
+    "evidence": "ја оства почвата богата со азот",
+    "reviewed": false
+  },
+  {
+    "id": "tune-047",
+    "task_type": "cabbage",
+    "style": "symptom",
+    "scenario_mk": "Во зелката има дупки и измет, гасеници до 4 см.",
+    "gold_advice": [
+      "Зелкова совица (Mamestra brassicae)",
+      "Се вбушува во главицата и ја прави неупотреблива",
+      "Инсектицид во раните стадиуми на гасениците"
+    ],
+    "source_pdf": "Mamestra-brassicae.pdf",
+    "source_pdfs": [
+      "Mamestra-brassicae.pdf"
+    ],
+    "evidence": "се вбушуваат во главицата на зелката",
+    "reviewed": false
+  },
+  {
+    "id": "tune-048",
+    "task_type": "cabbage",
+    "style": "colloquial",
+    "scenario_mk": "Што да направам наесен да има помалку гасеници на зелката догодина?",
+    "gold_advice": [
+      "Длабоко есенско орање",
+      "Уништува до 80% од куклите во почвата",
+      "Да се уништуваат и плевелите"
+    ],
+    "source_pdf": "Mamestra-brassicae.pdf",
+    "source_pdfs": [
+      "Mamestra-brassicae.pdf"
+    ],
+    "evidence": "уништат куклите во почвата и до 80 %",
+    "reviewed": false
+  },
+  {
+    "id": "tune-049",
+    "task_type": "cabbage",
+    "style": "short",
+    "scenario_mk": "Кога се прска против зелкова совица?",
+    "gold_advice": [
+      "Втора половина на август и почеток на септември",
+      "Во почетните стадиуми на развој",
+      "По проверка на бројноста на пеперутките"
+    ],
+    "source_pdf": "Mamestra-brassicae.pdf",
+    "source_pdfs": [
+      "Mamestra-brassicae.pdf"
+    ],
+    "evidence": "во втората половина на август и почетокот на септември",
+    "reviewed": false
+  },
+  {
+    "id": "tune-050",
+    "task_type": "cabbage",
+    "style": "latin",
+    "scenario_mk": "kako da sledam peperutki na zelka",
+    "gold_advice": [
+      "Со ловни лампи",
+      "Со феромонски стапици",
+      "Со преглед на растенијата, за да се процени потребата од третирање"
+    ],
+    "source_pdf": "Mamestra-brassicae.pdf",
+    "source_pdfs": [
+      "Mamestra-brassicae.pdf"
+    ],
+    "evidence": "ловни лампи или феромонски стапици",
+    "reviewed": false
+  }
+]

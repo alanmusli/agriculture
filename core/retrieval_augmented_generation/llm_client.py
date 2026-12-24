@@ -4,7 +4,7 @@ from langchain_core.output_parsers import JsonOutputParser
 from pydantic import BaseModel, Field
 from typing import List
 
-from core.config import OLLAMA_BASE_URL
+from core.config import OLLAMA_BASE_URL, llm_options
 
 class KeyWordWeight(BaseModel):
     term: str = Field(description="Klucniot zbor koj ke tezi")
@@ -19,7 +19,8 @@ llm = OllamaLLM(
     temperature=0.0,
     format="json",
     num_predict=256,
-    base_url=OLLAMA_BASE_URL
+    base_url=OLLAMA_BASE_URL,
+    **llm_options(),
 )
 
 parser = JsonOutputParser(pydantic_object=ReconstructionOutput)

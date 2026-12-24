@@ -1,0 +1,1711 @@
+[
+  {
+    "id": "test-001",
+    "task_type": "pumpkins and melons",
+    "style": "short",
+    "scenario_mk": "Колку ѓубриво да фрлам за тиква на хектар?",
+    "gold_advice": [
+      "Арско ѓубриво 30-40 т/ха, растурено по целата површина",
+      "Азот 80-100 кг/ха и фосфор 90-130 кг/ха",
+      "Калиум 120-150 кг/ха"
+    ],
+    "source_pdf": "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf",
+    "source_pdfs": [
+      "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf"
+    ],
+    "evidence": "фосфор 90‐130 кг/ха и 120‐150 кг/ха калиум",
+    "reviewed": false
+  },
+  {
+    "id": "test-002",
+    "task_type": "pumpkins and melons",
+    "style": "colloquial",
+    "scenario_mk": "Сакам да сеам тиква на нивата, кога е време и колку длабоко да ја ставам?",
+    "gold_advice": [
+      "Од втората половина на април до почетокот на мај",
+      "Кога почвата е потопла од 12°C",
+      "Плитко, на 3-5 см длабочина"
+    ],
+    "source_pdf": "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf",
+    "source_pdfs": [
+      "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf"
+    ],
+    "evidence": "Сеидбата се врши плитко на длабочина од 3‐5 см",
+    "reviewed": false
+  },
+  {
+    "id": "test-003",
+    "task_type": "pumpkins and melons",
+    "style": "latin",
+    "scenario_mk": "koga najmnogu voda bara tikvata i dali trpi susa",
+    "gold_advice": [
+      "Најмногу вода бара при оплодувањето и формирањето на плодовите",
+      "Подобро ја поднесува сушата од некои други култури поради развиениот корен",
+      "Недостигот на вода ги намалува приносот и квалитетот"
+    ],
+    "source_pdf": "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf",
+    "source_pdfs": [
+      "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf"
+    ],
+    "evidence": "Најмногу вода бара во фаза на оплодувањето и формирањето на плодовите",
+    "reviewed": false
+  },
+  {
+    "id": "test-004",
+    "task_type": "pumpkins and melons",
+    "style": "symptom",
+    "scenario_mk": "Тиквите ми ги фаќа пламеница, со што да прскам и што друго да правам?",
+    "gold_advice": [
+      "Препарати како Ridomil, Dithane или Antrakol",
+      "Заразените растенија да се соберат и уништат",
+      "Плодоред и третирано сортно семе"
+    ],
+    "source_pdf": "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf",
+    "source_pdfs": [
+      "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf"
+    ],
+    "evidence": "примена на плодоред",
+    "reviewed": false
+  },
+  {
+    "id": "test-005",
+    "task_type": "pumpkins and melons",
+    "style": "colloquial",
+    "scenario_mk": "Како да знам дека тиквите се готови за берење на нивата?",
+    "gold_advice": [
+      "Дршката, листовите и стеблото се целосно исушени",
+      "Покорицата е многу цврста, а семето полно и цврсто",
+      "Се почнува кога околу 80% од плодовите се зрели"
+    ],
+    "source_pdf": "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf",
+    "source_pdfs": [
+      "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf",
+      "Odgleduvanje-i-skladiranje-na-tikva.pdf"
+    ],
+    "evidence": "Бербата треба да отпочне кога 80 % од плодовите се зрели",
+    "reviewed": false
+  },
+  {
+    "id": "test-006",
+    "task_type": "pumpkins and melons",
+    "style": "colloquial",
+    "scenario_mk": "Каде и како да ги чувам тиквите дома преку зима за да не скапат?",
+    "gold_advice": [
+      "На суво и чисто место, најдобро подрум, на 3-15°C",
+      "Влажност не поголема од 80%",
+      "Да не се редат една врз друга, туку раздвоени, на полици или картон"
+    ],
+    "source_pdf": "Odgleduvanje-i-skladiranje-na-tikva.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-i-skladiranje-na-tikva.pdf"
+    ],
+    "evidence": "Оптималната темпертаура за складирање на тиквата е од 3 до 15 степени",
+    "reviewed": false
+  },
+  {
+    "id": "test-007",
+    "task_type": "pumpkins and melons",
+    "style": "short",
+    "scenario_mk": "Ја фати слана тиквата, дали може да се чува?",
+    "gold_advice": [
+      "Не, тиква фатена од мраз не е погодна за чување",
+      "Плодовите се осетливи на ниски температури",
+      "Треба да се обере навреме, пред првиот мраз"
+    ],
+    "source_pdf": "Odgleduvanje-i-skladiranje-na-tikva.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-i-skladiranje-na-tikva.pdf"
+    ],
+    "evidence": "Ако тиквата ја фати мраз, таа подоцна станува несоодветна за чување",
+    "reviewed": false
+  },
+  {
+    "id": "test-008",
+    "task_type": "pumpkins and melons",
+    "style": "colloquial",
+    "scenario_mk": "Која тиква да ја јадам прва, а која да ја оставам за зима?",
+    "gold_advice": [
+      "Раните, брани во август, да се искористат за еден месец",
+      "Средните, брани во септември, трошат се во наредните два месеци",
+      "За зима се доцните сорти со дебела кора, брани на крајот на септември"
+    ],
+    "source_pdf": "Odgleduvanje-i-skladiranje-na-tikva.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-i-skladiranje-na-tikva.pdf"
+    ],
+    "evidence": "За зимскиот период се користат сорти со доцно зреење кој имаат дебела кора",
+    "reviewed": false
+  },
+  {
+    "id": "test-009",
+    "task_type": "pumpkins and melons",
+    "style": "colloquial",
+    "scenario_mk": "Кај нас пролетта доаѓа доцна. Тиква со расад или директно со семе?",
+    "gold_advice": [
+      "Со садници, за да се заштитат од замрзнување",
+      "Секое семе во посебен сад, бидејќи тиквата не поднесува пресадување",
+      "Директно со семе само кога земјата е загреана и нема опасност од мраз"
+    ],
+    "source_pdf": "Odgleduvanje-i-skladiranje-na-tikva.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-i-skladiranje-na-tikva.pdf"
+    ],
+    "evidence": "Секое семе мора да се сади во посебен сад",
+    "reviewed": false
+  },
+  {
+    "id": "test-010",
+    "task_type": "pumpkins and melons",
+    "style": "short",
+    "scenario_mk": "По што се познава зрела тиква?",
+    "gold_advice": [
+      "Сува и цврста дршка/стебло",
+      "Пожолтени или суви лисја",
+      "Цврста кора и карактеристичен звук при удар со прст"
+    ],
+    "source_pdf": "Odgleduvanje-i-skladiranje-na-tikva.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-i-skladiranje-na-tikva.pdf",
+      "23204219787TehnologijanaodgleduvanjenaTIKVA.pdf"
+    ],
+    "evidence": "даваат карактеристичен одѕвон при удар со прст",
+    "reviewed": false
+  },
+  {
+    "id": "test-011",
+    "task_type": "pumpkins and melons",
+    "style": "short",
+    "scenario_mk": "После што да садам тиквички, а после што не?",
+    "gold_advice": [
+      "Не после краставици или тикви од претходната година",
+      "Поради ризик од болести и помал принос",
+      "Добри претходници се карфиол, компир, домат, магданос и лук"
+    ],
+    "source_pdf": "Odgleduvanje-na-tikvicki.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-tikvicki.pdf"
+    ],
+    "evidence": "Добри претходни култури за тиквата се карфиол, компир, домат",
+    "reviewed": false
+  },
+  {
+    "id": "test-012",
+    "task_type": "pumpkins and melons",
+    "style": "colloquial",
+    "scenario_mk": "На колку време да ги берам тиквичките и колкави да бидат?",
+    "gold_advice": [
+      "Секој ден или преку еден ден",
+      "Дебелина 5-7 см",
+      "Должина до 20 см"
+    ],
+    "source_pdf": "Odgleduvanje-na-tikvicki.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-tikvicki.pdf"
+    ],
+    "evidence": "дебелина од 5 до 7см и должина до 20 см",
+    "reviewed": false
+  },
+  {
+    "id": "test-013",
+    "task_type": "pumpkins and melons",
+    "style": "latin",
+    "scenario_mk": "kako da go podgotvam semeto od tikvicki za da ne fati gabi",
+    "gold_advice": [
+      "Да се прегледа и да се отстрани лошото семе",
+      "Неколку часа во топла вода, па неколку минути во ладна",
+      "Или 20 минути во раствор од калиум перманганат и миење со ладна вода"
+    ],
+    "source_pdf": "Odgleduvanje-na-tikvicki.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-tikvicki.pdf"
+    ],
+    "evidence": "20 минутен третман во раствор од калиум перманганат",
+    "reviewed": false
+  },
+  {
+    "id": "test-014",
+    "task_type": "pumpkins and melons",
+    "style": "symptom",
+    "scenario_mk": "Тиквичките ми гнијат на грмушката, а полевам секој ден. Што грешам?",
+    "gold_advice": [
+      "Вишокот вода предизвикува гниење на плодот",
+      "Кога расте нормално, се полева на неколку дена",
+      "Да се полева навечер"
+    ],
+    "source_pdf": "Odgleduvanje-na-tikvicki.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-tikvicki.pdf"
+    ],
+    "evidence": "При вишок на влага доаѓа до гниење на плодот",
+    "reviewed": false
+  },
+  {
+    "id": "test-015",
+    "task_type": "pumpkins and melons",
+    "style": "short",
+    "scenario_mk": "Колку топло треба да им е на садниците од тиквички?",
+    "gold_advice": [
+      "Дење 17-22°C",
+      "Ноќе 13-17°C",
+      "Потребна им е и светлина"
+    ],
+    "source_pdf": "Odgleduvanje-na-tikvicki.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-tikvicki.pdf"
+    ],
+    "evidence": "треба да е од 17 до 22 степени во текот на денот",
+    "reviewed": false
+  },
+  {
+    "id": "test-016",
+    "task_type": "pumpkins and melons",
+    "style": "colloquial",
+    "scenario_mk": "Како најдобро да ја полевам лубеницата и кога и треба најмногу вода?",
+    "gold_advice": [
+      "Најдобро капка по капка (или вештачки дожд)",
+      "Најмногу вода и треба во текот на плодоносењето",
+      "На лесни и растресити почви бара обилно наводнување"
+    ],
+    "source_pdf": "Nega-na-lubenica.pdf",
+    "source_pdfs": [
+      "Nega-na-lubenica.pdf"
+    ],
+    "evidence": "најголеми количини се потребни во текот на плодонодењето",
+    "reviewed": false
+  },
+  {
+    "id": "test-017",
+    "task_type": "pumpkins and melons",
+    "style": "short",
+    "scenario_mk": "Се кршат ли врвовите на лубеницата и што добивам со тоа?",
+    "gold_advice": [
+      "Да, се врши поткршување (пинцирање) на врвот на ластарите",
+      "Важно е да се погоди вистинскиот момент",
+      "Бербата може да биде порано околу една недела"
+    ],
+    "source_pdf": "Nega-na-lubenica.pdf",
+    "source_pdfs": [
+      "Nega-na-lubenica.pdf"
+    ],
+    "evidence": "рокот на берба може да биде порано за една недела",
+    "reviewed": false
+  },
+  {
+    "id": "test-018",
+    "task_type": "pumpkins and melons",
+    "style": "colloquial",
+    "scenario_mk": "Додека копав во лубениците искршив ластари. Дали е опасно?",
+    "gold_advice": [
+      "Да, повредите овозможуваат ширење на болести",
+      "Младите плодови може да се исушат и пропаднат",
+      "При обработка треба да се внимава на ластарите расположени по површината"
+    ],
+    "source_pdf": "Nega-na-lubenica.pdf",
+    "source_pdfs": [
+      "Nega-na-lubenica.pdf"
+    ],
+    "evidence": "се стварат услови за ширење на болести",
+    "reviewed": false
+  },
+  {
+    "id": "test-019",
+    "task_type": "pumpkins and melons",
+    "style": "short",
+    "scenario_mk": "Од што најчесто се разболува лубеницата и кои гадинки ја напаѓаат?",
+    "gold_advice": [
+      "Болести: пламеница и антракноза",
+      "Сиво гниење (ботритис)",
+      "Штетници: лисна вошка, пајаче и трипс"
+    ],
+    "source_pdf": "Nega-na-lubenica.pdf",
+    "source_pdfs": [
+      "Nega-na-lubenica.pdf"
+    ],
+    "evidence": "пламеница, антракноза, ботритис или сиво гниење",
+    "reviewed": false
+  },
+  {
+    "id": "test-020",
+    "task_type": "eggplant",
+    "style": "symptom",
+    "scenario_mk": "На патлиџанот му паѓаат цветовите, што му фали?",
+    "gold_advice": [
+      "Најверојатно недостига фосфор и калиум",
+      "Да се направат 2-3 прихранувања со NPK во вегетацијата",
+      "И фолијарна прихрана во фаза на пупки и цветови"
+    ],
+    "source_pdf": "23204022738Modarpatlidzan.pdf",
+    "source_pdfs": [
+      "23204022738Modarpatlidzan.pdf"
+    ],
+    "evidence": "при недостаток на тие елементи доаѓа до опаѓање на цветовите",
+    "reviewed": false
+  },
+  {
+    "id": "test-021",
+    "task_type": "eggplant",
+    "style": "short",
+    "scenario_mk": "На колку растојание се сади модар патлиџан и колку стар расад?",
+    "gold_advice": [
+      "Расад стар 50-60 дена",
+      "Растојание 60-70 x 40-50 см",
+      "Зависи од бујноста и сортата"
+    ],
+    "source_pdf": "23204022738Modarpatlidzan.pdf",
+    "source_pdfs": [
+      "23204022738Modarpatlidzan.pdf",
+      "Odgleduvanje-na-modar-patligan.pdf"
+    ],
+    "evidence": "и се сади на растојание од 60‐70 x 40‐50см",
+    "reviewed": false
+  },
+  {
+    "id": "test-022",
+    "task_type": "eggplant",
+    "style": "colloquial",
+    "scenario_mk": "Го расадив патлиџанот пред една недела, да го копам ли веќе?",
+    "gold_advice": [
+      "Не уште, првото окопување е по 20-30 дена",
+      "Затоа што тешко се вкоренува",
+      "Потоа се окопува 2-3 пати во вегетацијата"
+    ],
+    "source_pdf": "23204022738Modarpatlidzan.pdf",
+    "source_pdfs": [
+      "23204022738Modarpatlidzan.pdf",
+      "Odgleduvanje-na-modar-patligan.pdf"
+    ],
+    "evidence": "Многу тешко се вкоренува и затоа првото окопувањ е после 20‐30 дена",
+    "reviewed": false
+  },
+  {
+    "id": "test-023",
+    "task_type": "eggplant",
+    "style": "latin",
+    "scenario_mk": "kolku cesto da go polevam modriot patlidzan koga vrzuva plod",
+    "gold_advice": [
+      "Во плодоносење на секои 5-7 дена",
+      "Со поголема количина вода",
+      "И до формирањето на плодовите се полева почесто"
+    ],
+    "source_pdf": "23204022738Modarpatlidzan.pdf",
+    "source_pdfs": [
+      "23204022738Modarpatlidzan.pdf",
+      "Odgleduvanje-na-modar-patligan.pdf"
+    ],
+    "evidence": "во фаза на плодоносење на секои 5‐7 дена",
+    "reviewed": false
+  },
+  {
+    "id": "test-024",
+    "task_type": "eggplant",
+    "style": "symptom",
+    "scenario_mk": "Патлиџанот не ми станува темно виолетов, блед е. Зошто?",
+    "gold_advice": [
+      "Недостиг на сончева светлина",
+      "Плодот тогаш ја нема карактеристичната темно виолетова боја",
+      "Да се одгледува на осветлено место"
+    ],
+    "source_pdf": "Odgleduvanje-na-modar-patligan.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-modar-patligan.pdf"
+    ],
+    "evidence": "Поради недостатот на сончева светлина плодот",
+    "reviewed": false
+  },
+  {
+    "id": "test-025",
+    "task_type": "eggplant",
+    "style": "symptom",
+    "scenario_mk": "Лисјата на патлиџанот се виткаат и имаат кафеав раб. Болест ли е?",
+    "gold_advice": [
+      "Знак дека на растението му треба прихрана",
+      "Да се прихрани",
+      "Полевањето да биде рамномерно, особено на топло"
+    ],
+    "source_pdf": "Odgleduvanje-na-modar-patligan.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-modar-patligan.pdf"
+    ],
+    "evidence": "тоа значи дека растението има потреба од прехрана",
+    "reviewed": false
+  },
+  {
+    "id": "test-026",
+    "task_type": "eggplant",
+    "style": "symptom",
+    "scenario_mk": "Во пластеник ми паѓаат цветовите на патлиџанот. Полевам со ладна вода од бунар и му дадов азот веднаш по садење.",
+    "gold_advice": [
+      "Полевањето со ладна вода предизвикува паѓање на цветовите",
+      "Азот веднаш по садење исто така го предизвикува тоа",
+      "И превисоката влажност на воздухот е причина"
+    ],
+    "source_pdf": "Odgleduvanje-na-modar-patligan.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-modar-patligan.pdf"
+    ],
+    "evidence": "Наводнувањето со ладна вода, зголемената влажност на воздухот",
+    "reviewed": false
+  },
+  {
+    "id": "test-027",
+    "task_type": "eggplant",
+    "style": "symptom",
+    "scenario_mk": "Листовите на патлиџанот се шарени, зелено-мозаични. Што е тоа?",
+    "gold_advice": [
+      "Мозаик",
+      "Најчесто доаѓа од заразено семе",
+      "Може да го намали приносот до 15%"
+    ],
+    "source_pdf": "Odgleduvanje-na-modar-patligan.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-modar-patligan.pdf"
+    ],
+    "evidence": "Изворот на болеста најчесто се заразени семиња",
+    "reviewed": false
+  },
+  {
+    "id": "test-028",
+    "task_type": "eggplant",
+    "style": "short",
+    "scenario_mk": "Колку издржува набран патлиџан?",
+    "gold_advice": [
+      "На собна температура 5-7 дена",
+      "На 5°C неколку недели",
+      "Старите, меки и овенати плодови не се за јадење поради соланинот"
+    ],
+    "source_pdf": "Odgleduvanje-na-modar-patligan.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-modar-patligan.pdf",
+      "23204022738Modarpatlidzan.pdf"
+    ],
+    "evidence": "на собна температра од 5 до 7 дена",
+    "reviewed": false
+  },
+  {
+    "id": "test-029",
+    "task_type": "berries",
+    "style": "colloquial",
+    "scenario_mk": "Имам каменита нива во планина, ќе бидне ли аронија таму?",
+    "gold_advice": [
+      "Да, успева и на каменити површини со малку земја",
+      "Добро поднесува мраз",
+      "Да се избегнуват екстремно суви песокливи и збиени многу влажни почви"
+    ],
+    "source_pdf": "Aronija-melanokarpa.pdf",
+    "source_pdfs": [
+      "Aronija-melanokarpa.pdf"
+    ],
+    "evidence": "може да успева и на каменести површини со малку земја",
+    "reviewed": false
+  },
+  {
+    "id": "test-030",
+    "task_type": "berries",
+    "style": "short",
+    "scenario_mk": "Кога се бере аронија и по колку пати?",
+    "gold_advice": [
+      "Почеток и средина на јули",
+      "На повисоки места и до почетокот на август",
+      "Доволна е една берба, бидејќи зрее речиси едновремено"
+    ],
+    "source_pdf": "Aronija-melanokarpa.pdf",
+    "source_pdfs": [
+      "Aronija-melanokarpa.pdf"
+    ],
+    "evidence": "потребна само една берба",
+    "reviewed": false
+  },
+  {
+    "id": "test-031",
+    "task_type": "berries",
+    "style": "short",
+    "scenario_mk": "Ми треба ли друга сорта за да врзе аронијата?",
+    "gold_advice": [
+      "Не, аронијата е самооплодна",
+      "Главно ја опрашуваат пчелите",
+      "Можно е и опрашување со ветер"
+    ],
+    "source_pdf": "Aronija-melanokarpa.pdf",
+    "source_pdfs": [
+      "Aronija-melanokarpa.pdf"
+    ],
+    "evidence": "аронијата е самооплодна растение",
+    "reviewed": false
+  },
+  {
+    "id": "test-032",
+    "task_type": "berries",
+    "style": "short",
+    "scenario_mk": "Каква почва бара боровинка?",
+    "gold_advice": [
+      "Кисела, pH 4,2-4,8, со редовна контрола на киселоста",
+      "Длабока, растресита и добро пропустлива",
+      "Со 7-10% хумус"
+    ],
+    "source_pdf": "Borovnica.pdf",
+    "source_pdfs": [
+      "Borovnica.pdf"
+    ],
+    "evidence": "кисела почва со рН од 4,2 до 4,8",
+    "reviewed": false
+  },
+  {
+    "id": "test-033",
+    "task_type": "berries",
+    "style": "colloquial",
+    "scenario_mk": "Ако засадам боровинки сега, кога ќе видам пари од нив?",
+    "gold_advice": [
+      "Приносот расте од третата до шестата година",
+      "Полн род од седмата година",
+      "Насадот трае 20-50 години, а инвестицијата е скапа"
+    ],
+    "source_pdf": "Borovnica.pdf",
+    "source_pdfs": [
+      "Borovnica.pdf"
+    ],
+    "evidence": "од седмата година, боровницата е во полн род",
+    "reviewed": false
+  },
+  {
+    "id": "test-034",
+    "task_type": "berries",
+    "style": "latin",
+    "scenario_mk": "dali da sadam edna sorta borovinka ili poveke",
+    "gold_advice": [
+      "Подобро повеќе сорти во ист насад",
+      "Повеќето сорти се самооплодни",
+      "Меѓусебното опрашување е посигурно и дава поголема родност"
+    ],
+    "source_pdf": "Borovnica.pdf",
+    "source_pdfs": [
+      "Borovnica.pdf"
+    ],
+    "evidence": "се препорачува во еден насад да бидат застапени повеќе сори",
+    "reviewed": false
+  },
+  {
+    "id": "test-035",
+    "task_type": "berries",
+    "style": "colloquial",
+    "scenario_mk": "Нивата ми е на 1000 метри. Да ставам ли боровинка?",
+    "gold_advice": [
+      "Најдобро успева на 300-800 метри",
+      "Над тоа да се садат порани сорти",
+      "Доцните сорти може да не дозреат поради недоволно топлина"
+    ],
+    "source_pdf": "Borovnica.pdf",
+    "source_pdfs": [
+      "Borovnica.pdf"
+    ],
+    "evidence": "боровницата најмногу успева на надморска височина од 300 до 800 метри",
+    "reviewed": false
+  },
+  {
+    "id": "test-036",
+    "task_type": "berries",
+    "style": "brand",
+    "scenario_mk": "Дали Duke и Bluecrop зреат во исто време?",
+    "gold_advice": [
+      "Не, Duke е рана сорта",
+      "Bluecrop е средно рана",
+      "Доцни се на пример Coville, Herbert, Jersey и Elliot"
+    ],
+    "source_pdf": "Borovnica.pdf",
+    "source_pdfs": [
+      "Borovnica.pdf"
+    ],
+    "evidence": "Сорти кои што рано созреваат: Duke, Bluetta",
+    "reviewed": false
+  },
+  {
+    "id": "test-037",
+    "task_type": "berries",
+    "style": "short",
+    "scenario_mk": "За колку години раѓа капина и колку трае насадот?",
+    "gold_advice": [
+      "Стапува во род во втората година",
+      "Полн род дава во третата",
+      "Насадот останува 12-15 години"
+    ],
+    "source_pdf": "odgleduvanje-na-kapini.pdf",
+    "source_pdfs": [
+      "odgleduvanje-na-kapini.pdf"
+    ],
+    "evidence": "насадот останува на иста површина 12-15 години",
+    "reviewed": false
+  },
+  {
+    "id": "test-038",
+    "task_type": "berries",
+    "style": "colloquial",
+    "scenario_mk": "Колку длабоко да орам за капини, треба ли риголување?",
+    "gold_advice": [
+      "Риголување не е потребно, само длабоко орање",
+      "30-35 см на лесни почви",
+      "40-50 см на тешки, збиени почви"
+    ],
+    "source_pdf": "odgleduvanje-na-kapini.pdf",
+    "source_pdfs": [
+      "odgleduvanje-na-kapini.pdf"
+    ],
+    "evidence": "не е потребно риголовање туку само длабоко орање",
+    "reviewed": false
+  },
+  {
+    "id": "test-039",
+    "task_type": "berries",
+    "style": "colloquial",
+    "scenario_mk": "Купив садници капина, а ќе ги садам за две недели. Каде да ги држам?",
+    "gold_advice": [
+      "Веднаш да се утрапат",
+      "Да не стојат отворени на сонце и ветар",
+      "Инаку се сушат ситните жилички"
+    ],
+    "source_pdf": "odgleduvanje-na-kapini.pdf",
+    "source_pdfs": [
+      "odgleduvanje-na-kapini.pdf"
+    ],
+    "evidence": "набавените садници веднаш прописно да се утрапат",
+    "reviewed": false
+  },
+  {
+    "id": "test-040",
+    "task_type": "berries",
+    "style": "short",
+    "scenario_mk": "Како да препознам добра садница од капина?",
+    "gold_advice": [
+      "Коренот на пресек да е бел и свеж",
+      "Жилички долги околу 10 см",
+      "Надземен дел барем 20 см и видлива папка"
+    ],
+    "source_pdf": "odgleduvanje-na-kapini.pdf",
+    "source_pdfs": [
+      "odgleduvanje-na-kapini.pdf"
+    ],
+    "evidence": "Коренот на садницата на пресек да биде бел и свеж",
+    "reviewed": false
+  },
+  {
+    "id": "test-041",
+    "task_type": "berries",
+    "style": "latin",
+    "scenario_mk": "kako se podgotvuva korenot na kapina pred sadenje",
+    "gold_advice": [
+      "Се отстрануваат оштетените и суви жили",
+      "Жилите се скратуваат за четвртина",
+      "Коренот се потопува во каша од балега, иловица и вода"
+    ],
+    "source_pdf": "odgleduvanje-na-kapini.pdf",
+    "source_pdfs": [
+      "odgleduvanje-na-kapini.pdf"
+    ],
+    "evidence": "Потопување на коренот од садницата во каша",
+    "reviewed": false
+  },
+  {
+    "id": "test-042",
+    "task_type": "berries",
+    "style": "symptom",
+    "scenario_mk": "Капините ми даваат ситен плод и малку нови изданоци. Летото беше суво.",
+    "gold_advice": [
+      "Причина е недостиг на влага",
+      "Потребна е почвена влага и влажност на воздухот од 75-80%",
+      "Потребно е наводнување"
+    ],
+    "source_pdf": "odgleduvanje-na-kapini.pdf",
+    "source_pdfs": [
+      "odgleduvanje-na-kapini.pdf"
+    ],
+    "evidence": "плодовите остануваат ситни",
+    "reviewed": false
+  },
+  {
+    "id": "test-043",
+    "task_type": "berries",
+    "style": "short",
+    "scenario_mk": "Кој месец е најдобро да се сади јагода?",
+    "gold_advice": [
+      "Може од втората половина на јули до крајот на ноември",
+      "Најдобро во август и првата половина на септември",
+      "Со здрав и квалитетен саден материјал"
+    ],
+    "source_pdf": "Odgleduvanje-na-jagoda.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-jagoda.pdf"
+    ],
+    "evidence": "садењето се изврши во текот на месец август и првата половина на септември",
+    "reviewed": false
+  },
+  {
+    "id": "test-044",
+    "task_type": "berries",
+    "style": "brand",
+    "scenario_mk": "Дали треба садниците јагода да ги потопам во Превикур пред садење?",
+    "gold_advice": [
+      "Да, во фунгицид како Превикур или Акробат",
+      "Се држат 10 минути во растворот",
+      "Тоа штити од Phytophthora"
+    ],
+    "source_pdf": "Odgleduvanje-na-jagoda.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-jagoda.pdf"
+    ],
+    "evidence": "Садниците се потопуваат десет минути во растворот",
+    "reviewed": false
+  },
+  {
+    "id": "test-045",
+    "task_type": "berries",
+    "style": "colloquial",
+    "scenario_mk": "Јагодите цветаат, а најавуваат мраз. На колку степени страдаат?",
+    "gold_advice": [
+      "Во цвет или со заврзан плод страдаат под околу -1,5 до -1,7°C",
+      "Зависи и од сортата",
+      "Пластеникот штити од доцните пролетни мразеви"
+    ],
+    "source_pdf": "Odgleduvanje-na-jagoda.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-jagoda.pdf"
+    ],
+    "evidence": "температурата падне испод -1.5 до -1.7",
+    "reviewed": false
+  },
+  {
+    "id": "test-046",
+    "task_type": "berries",
+    "style": "short",
+    "scenario_mk": "Во кој правец да ги насочам редовите јагоди?",
+    "gold_advice": [
+      "Север-југ",
+      "За најмногу сонце",
+      "И за добро проветрување, со што има помалку габни болести"
+    ],
+    "source_pdf": "Odgleduvanje-na-jagoda.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-jagoda.pdf"
+    ],
+    "evidence": "правец север - југ",
+    "reviewed": false
+  },
+  {
+    "id": "test-047",
+    "task_type": "berries",
+    "style": "colloquial",
+    "scenario_mk": "Кога да почнам да ги прскам јагодите по садење и по колку пати наесен?",
+    "gold_advice": [
+      "Превентивно, 20-25 дена по садењето",
+      "3-4 третирања наесен",
+      "На растојание од десетина дена"
+    ],
+    "source_pdf": "Odgleduvanje-na-jagoda.pdf",
+    "source_pdfs": [
+      "Odgleduvanje-na-jagoda.pdf"
+    ],
+    "evidence": "започнува 20-25 дена после садењето",
+    "reviewed": false
+  },
+  {
+    "id": "test-048",
+    "task_type": "leafy, root and other vegetables",
+    "style": "symptom",
+    "scenario_mk": "Карфиолот ми пожолте и горчи. Зошто?",
+    "gold_advice": [
+      "Најверојатно од многу топло и сончево време",
+      "Главицата да се покрие со страничен лист",
+      "Да се изберат хибриди чии листови ја обвиваат главицата или садење за поладна есен"
+    ],
+    "source_pdf": "23203835178Karfiol.pdf",
+    "source_pdfs": [
+      "23203835178Karfiol.pdf"
+    ],
+    "evidence": "доаѓа до пожолтување на плодот и тој има горчилав вкус",
+    "reviewed": false
+  },
+  {
+    "id": "test-049",
+    "task_type": "leafy, root and other vegetables",
+    "style": "colloquial",
+    "scenario_mk": "Кога е моментот за берба на карфиол?",
+    "gold_advice": [
+      "Пред да се отворат цветовите",
+      "Кога главицата е 15-30 см или 0,5-2 кг, зависно од сортата",
+      "Инаку губи квалитет и вкус"
+    ],
+    "source_pdf": "23203835178Karfiol.pdf",
+    "source_pdfs": [
+      "23203835178Karfiol.pdf"
+    ],
+    "evidence": "бербата на карфиолот да се обави пред да се отворат цветовите",
+    "reviewed": false
+  },
+  {
+    "id": "test-050",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "Кога се расадува карфиол и на колку растојание?",
+    "gold_advice": [
+      "Кога растенијата се високи околу 15 см",
+      "По 3-4 недели",
+      "На растојание околу 50 см"
+    ],
+    "source_pdf": "23203835178Karfiol.pdf",
+    "source_pdfs": [
+      "23203835178Karfiol.pdf"
+    ],
+    "evidence": "на растојание од околу 50 см. Пред засадувањето",
+    "reviewed": false
+  },
+  {
+    "id": "test-051",
+    "task_type": "leafy, root and other vegetables",
+    "style": "latin",
+    "scenario_mk": "sto mu e najvazno na rasadot od karfiol",
+    "gold_advice": [
+      "Осетлив е на недостиг од бор",
+      "Леите на почеток да се засенчени, особено при никнење",
+      "Редовно полевање, заштита и прихрана"
+    ],
+    "source_pdf": "23203835178Karfiol.pdf",
+    "source_pdfs": [
+      "23203835178Karfiol.pdf"
+    ],
+    "evidence": "доста осетлив на недостатокот на елементот бор",
+    "reviewed": false
+  },
+  {
+    "id": "test-052",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "На која температура најдобро расте карфиол?",
+    "gold_advice": [
+      "Дење 15-18°C",
+      "Ноќе 12-15°C",
+      "Кај нас најчесто се одгледува за доцна есен, кога е постудено"
+    ],
+    "source_pdf": "23203835178Karfiol.pdf",
+    "source_pdfs": [
+      "23203835178Karfiol.pdf"
+    ],
+    "evidence": "Кај нас претежно се одгледува за во касните есенски денови",
+    "reviewed": false
+  },
+  {
+    "id": "test-053",
+    "task_type": "leafy, root and other vegetables",
+    "style": "symptom",
+    "scenario_mk": "Цвеклото ми е криво и деформирано, нивата е тешка и збиена. Има ли врска?",
+    "gold_advice": [
+      "Да, на тешки и збиени почви корените се деформираат",
+      "Најдобри се длабоки глинесто-песокливи почви богати со органска материја",
+      "pH 6,0-6,8"
+    ],
+    "source_pdf": "27132456279Cveklo.pdf",
+    "source_pdfs": [
+      "27132456279Cveklo.pdf"
+    ],
+    "evidence": "На тешки, збиени почви корените се деформираат",
+    "reviewed": false
+  },
+  {
+    "id": "test-054",
+    "task_type": "leafy, root and other vegetables",
+    "style": "colloquial",
+    "scenario_mk": "Може ли да посеам цвекло после јачменот?",
+    "gold_advice": [
+      "Да, може како втора култура по жетвата на озимиот јачмен",
+      "Затоа што има кратка вегетација",
+      "Да се извади пред ниските температури, под -3°C коренот се оштетува"
+    ],
+    "source_pdf": "27132456279Cveklo.pdf",
+    "source_pdfs": [
+      "27132456279Cveklo.pdf"
+    ],
+    "evidence": "како втора култура по жетвата на озимниот јачмен",
+    "reviewed": false
+  },
+  {
+    "id": "test-055",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "До кога може да се чува извадено цвекло?",
+    "gold_advice": [
+      "2-3 месеци",
+      "На температура 4-8°C",
+      "Со соодветна влажност на воздухот; кореновите да се здрави и неоштетени"
+    ],
+    "source_pdf": "27132456279Cveklo.pdf",
+    "source_pdfs": [
+      "27132456279Cveklo.pdf"
+    ],
+    "evidence": "коренот на цвеклото може да се зачува 2-3 месеци",
+    "reviewed": false
+  },
+  {
+    "id": "test-056",
+    "task_type": "leafy, root and other vegetables",
+    "style": "symptom",
+    "scenario_mk": "Раното цвекло ми истера цвет наместо да прави корен. Што згрешив?",
+    "gold_advice": [
+      "Веројатно прерана сеидба",
+      "Доцните пролетни мразеви го предизвикуваат тоа кај осетливи сорти",
+      "Цветното стебло го намалува квалитетот"
+    ],
+    "source_pdf": "27132456279Cveklo.pdf",
+    "source_pdfs": [
+      "27132456279Cveklo.pdf"
+    ],
+    "evidence": "може да предизвика потерување на цветно стебло",
+    "reviewed": false
+  },
+  {
+    "id": "test-057",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "Кога се сее цвекло за лето, а кога за есен?",
+    "gold_advice": [
+      "За рано летно производство во март",
+      "За есенско од средината на мај",
+      "До првата половина на јуни"
+    ],
+    "source_pdf": "27132456279Cveklo.pdf",
+    "source_pdfs": [
+      "27132456279Cveklo.pdf"
+    ],
+    "evidence": "од средината на мај до првата половина на јуни",
+    "reviewed": false
+  },
+  {
+    "id": "test-058",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "После колку време се бере блитва?",
+    "gold_advice": [
+      "Околу 60 дена по сеидбата",
+      "Околу 30 дена по расадувањето",
+      "Се берат надворешните развиени и здрави листови"
+    ],
+    "source_pdf": "БЛИТВА.pdf",
+    "source_pdfs": [
+      "БЛИТВА.pdf"
+    ],
+    "evidence": "околу 30 дена после расадувањето",
+    "reviewed": false
+  },
+  {
+    "id": "test-059",
+    "task_type": "leafy, root and other vegetables",
+    "style": "colloquial",
+    "scenario_mk": "Секоја година сеам блитва на исто место и се полошо оди.",
+    "gold_advice": [
+      "Блитвата не поднесува монокултура",
+      "На исто место да не се сее барем три години",
+      "Се препорачува по органско ѓубрење"
+    ],
+    "source_pdf": "БЛИТВА.pdf",
+    "source_pdfs": [
+      "БЛИТВА.pdf"
+    ],
+    "evidence": "блитвата не поднесува монокултура",
+    "reviewed": false
+  },
+  {
+    "id": "test-060",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "Колку семе блитва ми треба за хектар и на кое растојание?",
+    "gold_advice": [
+      "15-20 кг/ха",
+      "30-50 см меѓу редовите",
+      "20-30 см во редот"
+    ],
+    "source_pdf": "БЛИТВА.pdf",
+    "source_pdfs": [
+      "БЛИТВА.pdf"
+    ],
+    "evidence": "потребни се 15 – 20 кг семе",
+    "reviewed": false
+  },
+  {
+    "id": "test-061",
+    "task_type": "leafy, root and other vegetables",
+    "style": "latin",
+    "scenario_mk": "so sto i kolku pati se prihranuva blitva",
+    "gold_advice": [
+      "Со азотни ѓубрива",
+      "3-4 пати",
+      "По секоја берба на листовите"
+    ],
+    "source_pdf": "БЛИТВА.pdf",
+    "source_pdfs": [
+      "БЛИТВА.pdf"
+    ],
+    "evidence": "се прихранува со азотни ѓубрива од 3 – 4 пати",
+    "reviewed": false
+  },
+  {
+    "id": "test-062",
+    "task_type": "leafy, root and other vegetables",
+    "style": "symptom",
+    "scenario_mk": "Ајсбергот ми процвета и не направи цврста глава. Садев зимска доба.",
+    "gold_advice": [
+      "Погрешна сорта, за долг ден, во период со краток ден",
+      "Слабото осветлување предизвикува предвремено цветање",
+      "Да се избере сорта што поднесува слаба светлина и краток ден"
+    ],
+    "source_pdf": "aisberg.pdf",
+    "source_pdfs": [
+      "aisberg.pdf"
+    ],
+    "evidence": "може да дојде до предвремено цветање и неформирање на цврста глава",
+    "reviewed": false
+  },
+  {
+    "id": "test-063",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "Колку растенија ајсберг салата на квадрат?",
+    "gold_advice": [
+      "9-10 растенија на m²",
+      "Растојание 30x30 см",
+      "Семето се сее на 10 мм длабочина"
+    ],
+    "source_pdf": "aisberg.pdf",
+    "source_pdfs": [
+      "aisberg.pdf"
+    ],
+    "evidence": "на растојание 30х30 см",
+    "reviewed": false
+  },
+  {
+    "id": "test-064",
+    "task_type": "leafy, root and other vegetables",
+    "style": "colloquial",
+    "scenario_mk": "Може ли ајсбергот да остане некој ден без вода?",
+    "gold_advice": [
+      "Не, не смее да се засуши коренот",
+      "Застојот тешко се надоместува",
+      "Постојана и умерена влажност, капка по капка со оросување"
+    ],
+    "source_pdf": "aisberg.pdf",
+    "source_pdfs": [
+      "aisberg.pdf"
+    ],
+    "evidence": "Не смее да се дозволи недостаток на вода",
+    "reviewed": false
+  },
+  {
+    "id": "test-065",
+    "task_type": "leafy, root and other vegetables",
+    "style": "colloquial",
+    "scenario_mk": "Во пластеникот со салата ми е многу влажно. Што може да се случи?",
+    "gold_advice": [
+      "Влажност над 80% предизвикува болести",
+      "На пример пламеница, бело и сиво гниење",
+      "Потребно е проветрување"
+    ],
+    "source_pdf": "aisberg.pdf",
+    "source_pdfs": [
+      "aisberg.pdf"
+    ],
+    "evidence": "Високата релативна влажност на воздухот преку 80%",
+    "reviewed": false
+  },
+  {
+    "id": "test-066",
+    "task_type": "leafy, root and other vegetables",
+    "style": "colloquial",
+    "scenario_mk": "Како да го берам спанаќот за да продолжи да расте?",
+    "gold_advice": [
+      "Поединечни надворешни листови од розетата",
+      "Центарот да остане неоштетен за да раснат нови листови",
+      "Се почнува со околу десет развиени листа, пред да се појави цветно стебло"
+    ],
+    "source_pdf": "nacini-na-sobiranje-na-spanak.pdf",
+    "source_pdfs": [
+      "nacini-na-sobiranje-na-spanak.pdf"
+    ],
+    "evidence": "неговиот центар ќе биде зачуван",
+    "reviewed": false
+  },
+  {
+    "id": "test-067",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "Колку време се чува набран спанаќ во фрижидер?",
+    "gold_advice": [
+      "Околу десет дена",
+      "Завиткан во хартиена крпа во најлонска кеса",
+      "Да не се стиска, бидејќи повредите го забрзуваат расипувањето"
+    ],
+    "source_pdf": "nacini-na-sobiranje-na-spanak.pdf",
+    "source_pdfs": [
+      "nacini-na-sobiranje-na-spanak.pdf"
+    ],
+    "evidence": "може да се чуваат во фрижидер околу десет дена",
+    "reviewed": false
+  },
+  {
+    "id": "test-068",
+    "task_type": "leafy, root and other vegetables",
+    "style": "colloquial",
+    "scenario_mk": "Дали е паметно да фрлам многу азот на спанаќот за да биде поголем?",
+    "gold_advice": [
+      "Не, прекумерен азот да се избегнува",
+      "Се натрупуваат нитрати",
+      "Тие се штетни за здравјето"
+    ],
+    "source_pdf": "nacini-na-sobiranje-na-spanak.pdf",
+    "source_pdfs": [
+      "nacini-na-sobiranje-na-spanak.pdf"
+    ],
+    "evidence": "поради акумулација на нитрати",
+    "reviewed": false
+  },
+  {
+    "id": "test-069",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "Може ли спанаќ после блитва или цвекло?",
+    "gold_advice": [
+      "Не се препорачува, тие се сродни видови",
+      "Се натрупуваат штетници и патогени",
+      "Почвата еднострано се исцрпува"
+    ],
+    "source_pdf": "nacini-na-sobiranje-na-spanak.pdf",
+    "source_pdfs": [
+      "nacini-na-sobiranje-na-spanak.pdf"
+    ],
+    "evidence": "сродни видови, како што се блитва и цвекло",
+    "reviewed": false
+  },
+  {
+    "id": "test-070",
+    "task_type": "leafy, root and other vegetables",
+    "style": "colloquial",
+    "scenario_mk": "Уште е ладно, да ја посеам ли боранијата?",
+    "gold_advice": [
+      "Не, да се чека почвата да се затопли",
+      "Семето никне над 10°C",
+      "Измрзнува веќе на -1°C"
+    ],
+    "source_pdf": "Boranija.pdf",
+    "source_pdfs": [
+      "Boranija.pdf"
+    ],
+    "evidence": "сеењето не треба да се врши се додека почвата не се добро затопли",
+    "reviewed": false
+  },
+  {
+    "id": "test-071",
+    "task_type": "leafy, root and other vegetables",
+    "style": "symptom",
+    "scenario_mk": "На боранијата и паѓаат цветовите, а деновиве е ладно и влажно.",
+    "gold_advice": [
+      "Преголема влага со ладно време предизвикува масовно паѓање на цветовите",
+      "Најмногу и одговара 60-70% влажност на воздухот",
+      "Топлољубива е, оптимално 20-25°C"
+    ],
+    "source_pdf": "Boranija.pdf",
+    "source_pdfs": [
+      "Boranija.pdf"
+    ],
+    "evidence": "предизвикува масовно опаѓање на цветовите",
+    "reviewed": false
+  },
+  {
+    "id": "test-072",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "До кога најдоцна се сее боранија за есен и после што?",
+    "gold_advice": [
+      "Најдоцна до крајот на јули",
+      "Како втора култура по спанаќ, ротквици, ран компир или салата",
+      "Се користат подоцнежни сорти"
+    ],
+    "source_pdf": "Boranija.pdf",
+    "source_pdfs": [
+      "Boranija.pdf"
+    ],
+    "evidence": "сеењето да биде најдоцна до крајот на јуљи",
+    "reviewed": false
+  },
+  {
+    "id": "test-073",
+    "task_type": "leafy, root and other vegetables",
+    "style": "short",
+    "scenario_mk": "Каква почва не и одговара на боранијата?",
+    "gold_advice": [
+      "Јако кисели почви, под pH 5,5",
+      "Најпогодни се оцедни и плодни почви со хумус",
+      "На исто место да не се враќа 3-4 години"
+    ],
+    "source_pdf": "Boranija.pdf",
+    "source_pdfs": [
+      "Boranija.pdf"
+    ],
+    "evidence": "не треба да се одгледува на почви испод 5,5 pH",
+    "reviewed": false
+  },
+  {
+    "id": "test-074",
+    "task_type": "leafy, root and other vegetables",
+    "style": "latin",
+    "scenario_mk": "kolku seme boranija za eden dekar i kolku dlaboko",
+    "gold_advice": [
+      "8-15 кг семе на декар",
+      "Длабочина 3-6 см",
+      "Зависи од големината на семето и густината"
+    ],
+    "source_pdf": "Boranija.pdf",
+    "source_pdfs": [
+      "Boranija.pdf"
+    ],
+    "evidence": "потребно е 8-15 кг.семе",
+    "reviewed": false
+  },
+  {
+    "id": "test-075",
+    "task_type": "potato",
+    "style": "brand",
+    "scenario_mk": "Може ли да ги јадеме компирите ако ги прскав со Луксан против никнење?",
+    "gold_advice": [
+      "Не веднаш, дури по 42 дена од третирањето",
+      "И по две недели проветрување на магацинот",
+      "Луксан е течен инхибитор на ртење"
+    ],
+    "source_pdf": "2211346451Skladiranje_na_kompiri2.pdf",
+    "source_pdfs": [
+      "2211346451Skladiranje_na_kompiri2.pdf"
+    ],
+    "evidence": "може да се користaт за исхрана по 42 дена",
+    "reviewed": false
+  },
+  {
+    "id": "test-076",
+    "task_type": "potato",
+    "style": "colloquial",
+    "scenario_mk": "На колку степени да чувам компир за помфрит, а на колку за семе?",
+    "gold_advice": [
+      "За помфрит 5-8°C",
+      "За семе 3-4°C",
+      "Влажност околу 90%"
+    ],
+    "source_pdf": "2211346451Skladiranje_na_kompiri2.pdf",
+    "source_pdfs": [
+      "2211346451Skladiranje_na_kompiri2.pdf"
+    ],
+    "evidence": "помфрит 5-8 оС и за чипс 7-12 оС",
+    "reviewed": false
+  },
+  {
+    "id": "test-077",
+    "task_type": "potato",
+    "style": "colloquial",
+    "scenario_mk": "Копавме компир по дожд и има исечени. Како да ги спасам во магацин?",
+    "gold_advice": [
+      "Првите две недели да се држат на 15°C",
+      "За да испари вишокот влага",
+      "И да зарасне (калус) на оштетените места"
+    ],
+    "source_pdf": "2211346451Skladiranje_na_kompiri2.pdf",
+    "source_pdfs": [
+      "2211346451Skladiranje_na_kompiri2.pdf"
+    ],
+    "evidence": "првите две недели температурата во современиот магацина треба да биде 15оС",
+    "reviewed": false
+  },
+  {
+    "id": "test-078",
+    "task_type": "potato",
+    "style": "colloquial",
+    "scenario_mk": "Како се прави трап за компир надвор?",
+    "gold_advice": [
+      "На суво и отцедно место, со вентилационен канал и отвори",
+      "Купот да е широк 1-2 м и висок до 1,5 м",
+      "Се покрива со слоеви слама и земја, а температурата се следи"
+    ],
+    "source_pdf": "2211346451Skladiranje_na_kompiri2.pdf",
+    "source_pdfs": [
+      "2211346451Skladiranje_na_kompiri2.pdf",
+      "27132321543Tehnologijanaodgleduvanjenakompir.pdf"
+    ],
+    "evidence": "Се сложуваат во висина до 1,5м",
+    "reviewed": false
+  },
+  {
+    "id": "test-079",
+    "task_type": "potato",
+    "style": "short",
+    "scenario_mk": "Смее ли светло во подрумот со компири?",
+    "gold_advice": [
+      "Не за обичен компир, светлината е штетна",
+      "Потребна е само за семенски компир",
+      "Да се внимава и на влажноста, околу 90%"
+    ],
+    "source_pdf": "2211346451Skladiranje_na_kompiri2.pdf",
+    "source_pdfs": [
+      "2211346451Skladiranje_na_kompiri2.pdf"
+    ],
+    "evidence": "Светлината е потребна само при чување на семенски",
+    "reviewed": false
+  },
+  {
+    "id": "test-080",
+    "task_type": "potato",
+    "style": "short",
+    "scenario_mk": "Кога да го отворам вентилацискиот отвор во складиштето за компир?",
+    "gold_advice": [
+      "Кога надвор е постудено отколку внатре",
+      "Кога надвор е потопло, отворот се затвора",
+      "Температурата постојано се контролира"
+    ],
+    "source_pdf": "2211346451Skladiranje_na_kompiri2.pdf",
+    "source_pdfs": [
+      "2211346451Skladiranje_na_kompiri2.pdf"
+    ],
+    "evidence": "отворот за вентилација се затвора",
+    "reviewed": false
+  },
+  {
+    "id": "test-081",
+    "task_type": "potato",
+    "style": "symptom",
+    "scenario_mk": "На лисјата од компирот има темно-кафеави дамки, а одоздола бело како мувла. Што е?",
+    "gold_advice": [
+      "Пламеница (Phytophthora infestans)",
+      "Белата навлака од долната страна е од паразитот, најдобро се гледа рано наутро",
+      "Да се третира со фунгицид, на пример Ridomil или Acrobat"
+    ],
+    "source_pdf": "Plamenica_na_kompir.pdf",
+    "source_pdfs": [
+      "Plamenica_na_kompir.pdf"
+    ],
+    "evidence": "на долната страна на листот, се развива бела навлака",
+    "reviewed": false
+  },
+  {
+    "id": "test-082",
+    "task_type": "potato",
+    "style": "short",
+    "scenario_mk": "По какво време излегува пламеницата на компир?",
+    "gold_advice": [
+      "Кога влажноста на воздухот е над 90%",
+      "На температура 18-23°C",
+      "Ја шират ветрот и дождовните капки"
+    ],
+    "source_pdf": "Plamenica_na_kompir.pdf",
+    "source_pdfs": [
+      "Plamenica_na_kompir.pdf"
+    ],
+    "evidence": "Пламеницата се јавува кога релативната влажност на воздухот е над 90%",
+    "reviewed": false
+  },
+  {
+    "id": "test-083",
+    "task_type": "potato",
+    "style": "brand",
+    "scenario_mk": "Ридомил или Акробат, дали се за пламеница на компир?",
+    "gold_advice": [
+      "Да, и двата се препорачуваат",
+      "Важат и за компир и за домат",
+      "Болеста се пренесува и со заразени кртоли, па треба здрав саден материјал"
+    ],
+    "source_pdf": "Plamenica_na_kompir.pdf",
+    "source_pdfs": [
+      "Plamenica_na_kompir.pdf",
+      "Nega_na_kompir_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "Acrobat MZ, Ridomil bakar",
+    "reviewed": false
+  },
+  {
+    "id": "test-084",
+    "task_type": "potato",
+    "style": "colloquial",
+    "scenario_mk": "Во пластеникот ми е 30 степени, а компирот не прави кртоли. Зошто?",
+    "gold_advice": [
+      "Премногу е топло",
+      "Над 20°C во почвата формирањето се забавува, а на 29-30°C речиси прекинува",
+      "Оптимално е 18-20°C"
+    ],
+    "source_pdf": "Nega_na_kompir_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_kompir_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "приносот нагло опаѓа",
+    "reviewed": false
+  },
+  {
+    "id": "test-085",
+    "task_type": "potato",
+    "style": "short",
+    "scenario_mk": "Што да му дадам на компирот за покрупни кртоли?",
+    "gold_advice": [
+      "Повеќе калиум",
+      "Раните сорти во пластеник бараат и повеќе калциум и магнезиум",
+      "Прихрана фолијарно и преку наводнувањето"
+    ],
+    "source_pdf": "Nega_na_kompir_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_kompir_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "За формирање на покрупни кртоли потребна е поголема количина на Калиум",
+    "reviewed": false
+  },
+  {
+    "id": "test-086",
+    "task_type": "potato",
+    "style": "latin",
+    "scenario_mk": "kolku pati se nagrnuva kompir i zosto",
+    "gold_advice": [
+      "Најчесто два пати",
+      "За кртолите да се формираат околу коренот",
+      "И за да се уништат плевелите"
+    ],
+    "source_pdf": "Nega_na_kompir_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_kompir_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "Окопување или нагрнување се врши најчесто два пати",
+    "reviewed": false
+  },
+  {
+    "id": "test-087",
+    "task_type": "potato",
+    "style": "brand",
+    "scenario_mk": "Имам лисни вошки на компирот, бидува ли Моспилан или Актара?",
+    "gold_advice": [
+      "Да, двата се наведени против лисни вошки",
+      "Може и Конфидор или Перфектион",
+      "Да се почитуваат упатството и каренцата"
+    ],
+    "source_pdf": "Nega_na_kompir_vo_zastiten_prostor.pdf",
+    "source_pdfs": [
+      "Nega_na_kompir_vo_zastiten_prostor.pdf"
+    ],
+    "evidence": "инсектицидите: Моспилан, Актара",
+    "reviewed": false
+  },
+  {
+    "id": "test-088",
+    "task_type": "onion",
+    "style": "symptom",
+    "scenario_mk": "На кромидот му излегоа бледожолти дамки и сива покривка на листовите во април.",
+    "gold_advice": [
+      "Пламеница",
+      "Листовите се сушат, а луковиците гнијат",
+      "Фунгицид со додаток на средство за лепење, бидејќи листот е восочен"
+    ],
+    "source_pdf": "1316112212Kromid_Proizvodniciklusi.pdf",
+    "source_pdfs": [
+      "1316112212Kromid_Proizvodniciklusi.pdf"
+    ],
+    "evidence": "Се распознава по бледожолтите дамки и сивата покривка на листовите",
+    "reviewed": false
+  },
+  {
+    "id": "test-089",
+    "task_type": "onion",
+    "style": "colloquial",
+    "scenario_mk": "Кога се сади арпаџик и колку крупен да биде?",
+    "gold_advice": [
+      "Првата половина на март е најдобра, се толерира до крајот на март",
+      "Арпаџик од 10-20 мм",
+      "Априлското садење дава помал принос поради недостиг на влага"
+    ],
+    "source_pdf": "1316112212Kromid_Proizvodniciklusi.pdf",
+    "source_pdfs": [
+      "1316112212Kromid_Proizvodniciklusi.pdf"
+    ],
+    "evidence": "За садење најдобро е да се употреби арпаџик со димензии од 10-20мм",
+    "reviewed": false
+  },
+  {
+    "id": "test-090",
+    "task_type": "onion",
+    "style": "colloquial",
+    "scenario_mk": "Како да имам кромид за продажба цела година, а не само есен и зима?",
+    "gold_advice": [
+      "Да се комбинираат повеќе производни циклуси",
+      "Зимски кромид за зелено и за мај-јуни",
+      "Потоа арпаџик и летни аршлами"
+    ],
+    "source_pdf": "1316112212Kromid_Proizvodniciklusi.pdf",
+    "source_pdfs": [
+      "1316112212Kromid_Proizvodniciklusi.pdf"
+    ],
+    "evidence": "зимски кромиди и арпаџици",
+    "reviewed": false
+  },
+  {
+    "id": "test-091",
+    "task_type": "onion",
+    "style": "short",
+    "scenario_mk": "Кога се расадува кромид сребрењак?",
+    "gold_advice": [
+      "Од 25 октомври до 10 ноември",
+      "За да се вкорени и да ја издржи зимата",
+      "Со дебелина на молив и 3-4 листа"
+    ],
+    "source_pdf": "2211258389Rasaduvanje_na_kromid_srebrenjak.pdf",
+    "source_pdfs": [
+      "2211258389Rasaduvanje_na_kromid_srebrenjak.pdf",
+      "1316112212Kromid_Proizvodniciklusi.pdf"
+    ],
+    "evidence": "во период од 25.10 - 10.11",
+    "reviewed": false
+  },
+  {
+    "id": "test-092",
+    "task_type": "onion",
+    "style": "colloquial",
+    "scenario_mk": "Дали се крати расадот од зимски кромид пред садење?",
+    "gold_advice": [
+      "Да, коренот на 1-2 см",
+      "Лисјата за една третина",
+      "Така полесно се прифаќа"
+    ],
+    "source_pdf": "2211258389Rasaduvanje_na_kromid_srebrenjak.pdf",
+    "source_pdfs": [
+      "2211258389Rasaduvanje_na_kromid_srebrenjak.pdf"
+    ],
+    "evidence": "се сече коренот на околу 1-2 см а лисјата за 1/3",
+    "reviewed": false
+  },
+  {
+    "id": "test-093",
+    "task_type": "onion",
+    "style": "latin",
+    "scenario_mk": "nemam arsko gjubre za zimski kromid, kolku NPK da stavam",
+    "gold_advice": [
+      "700-800 кг/ха минерално ѓубриво",
+      "Обично NPK 10:30:20, со повеќе фосфор",
+      "Со арско (20 т/ха) доволни се 400-500 кг/ха"
+    ],
+    "source_pdf": "2211258389Rasaduvanje_na_kromid_srebrenjak.pdf",
+    "source_pdfs": [
+      "2211258389Rasaduvanje_na_kromid_srebrenjak.pdf"
+    ],
+    "evidence": "минералните ѓубрива се зголемуваат на 700-800 кг/ха",
+    "reviewed": false
+  },
+  {
+    "id": "test-094",
+    "task_type": "plum",
+    "style": "colloquial",
+    "scenario_mk": "Стенлејот никогаш не сум го кроел, сливите ми се ситни. Што да правам?",
+    "gold_advice": [
+      "Да се воведе умерена резидба",
+      "Таа го обновува родното дрво и дава поквалитетни плодови",
+      "При обилен род да се проредат плодовите"
+    ],
+    "source_pdf": "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf",
+    "source_pdfs": [
+      "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf"
+    ],
+    "evidence": "препорачливо е да се врши умерена резидба на овошките",
+    "reviewed": false
+  },
+  {
+    "id": "test-095",
+    "task_type": "plum",
+    "style": "short",
+    "scenario_mk": "Дали секоја година да правам јака резидба на слива?",
+    "gold_advice": [
+      "Не се препорачува секоја година",
+      "Го намалува приносот и дава многу бујни леторасти",
+      "Само на неколку години за подмладување"
+    ],
+    "source_pdf": "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf",
+    "source_pdfs": [
+      "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf"
+    ],
+    "evidence": "ваквата резидба не се препорачува да се врши секоја година",
+    "reviewed": false
+  },
+  {
+    "id": "test-096",
+    "task_type": "plum",
+    "style": "colloquial",
+    "scenario_mk": "Како рачно да ги проредам сливите за да бидат крупни?",
+    "gold_advice": [
+      "По јунското опаѓање на плодовите",
+      "Да се отстранат сите двојни плодови",
+      "Останатите да се на 5 см растојание"
+    ],
+    "source_pdf": "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf",
+    "source_pdfs": [
+      "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf"
+    ],
+    "evidence": "плодчиња ги оставивме на растојание од 5 цм",
+    "reviewed": false
+  },
+  {
+    "id": "test-097",
+    "task_type": "plum",
+    "style": "symptom",
+    "scenario_mk": "Едната година многу сливи, другата ништо. Зошто?",
+    "gold_advice": [
+      "Алтернативно раѓање",
+      "Сортата Стенлеј е склона кон него, особено без резидба",
+      "Се спречува со редовна умерена резидба"
+    ],
+    "source_pdf": "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf",
+    "source_pdfs": [
+      "13161347708Proizvodstvonaslivi_pomotehnickimerki.pdf"
+    ],
+    "evidence": "склона кон алтернативно плододавање",
+    "reviewed": false
+  },
+  {
+    "id": "test-098",
+    "task_type": "kiwifruit",
+    "style": "short",
+    "scenario_mk": "На колку пупки се крои кивито зиме?",
+    "gold_advice": [
+      "Едногодишниот роден ластар на 6-8 пупки",
+      "Родни се пупките од 2-8 колено",
+      "Ластарите на 25-35 см растојание по водилката"
+    ],
+    "source_pdf": "Rezidba_na_aktinidija.pdf",
+    "source_pdfs": [
+      "Rezidba_na_aktinidija.pdf"
+    ],
+    "evidence": "едногодишниот роден ластар се поткратува на 6-8 пупки",
+    "reviewed": false
+  },
+  {
+    "id": "test-099",
+    "task_type": "kiwifruit",
+    "style": "colloquial",
+    "scenario_mk": "Кивито ми е густо и заплеткано лете, колку пати да го расчистам?",
+    "gold_advice": [
+      "Зелена резидба од еден до три пати",
+      "Да се отстранат водопиите и ластарите што засенчуваат",
+      "Прво на почетокот на вегетацијата, потоа по цветањето"
+    ],
+    "source_pdf": "Rezidba_na_aktinidija.pdf",
+    "source_pdfs": [
+      "Rezidba_na_aktinidija.pdf"
+    ],
+    "evidence": "се врши од еднаш до три пати во текот на вегетацијата",
+    "reviewed": false
+  },
+  {
+    "id": "test-100",
+    "task_type": "kiwifruit",
+    "style": "short",
+    "scenario_mk": "Може ли само летна резидба на актинидија, без зимска?",
+    "gold_advice": [
+      "Не, зимската резидба е основна и задолжителна",
+      "Таа остава доволно правилно распоредени ластари",
+      "Летната ја дополнува и воспоставува рамнотежа"
+    ],
+    "source_pdf": "Rezidba_na_aktinidija.pdf",
+    "source_pdfs": [
+      "Rezidba_na_aktinidija.pdf"
+    ],
+    "evidence": "зимска е основна и задолжителна",
+    "reviewed": false
+  }
+]
